@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daily-brew"
+version = "0.1.0"
+description = "Daily Brew take-home: Brew Buddy (cheaper RAG assistant) + Where-is-my-order support tool"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=1.0",        # Gemini LLM + embeddings, returns real token usage
+    "rank-bm25>=0.2.2",         # keyword half of hybrid retrieval
+    "chromadb>=0.5",            # vector store for KB embeddings
+    "pyyaml>=6.0",              # KB entries + config files
+    "python-dotenv>=1.0",       # load .env
+    "django>=5.0",              # Part C web app
+    "djangorestframework>=3.15",# JSON API
+    "drf-spectacular>=0.27",    # auto-generated OpenAPI / Swagger docs
+    "mysqlclient>=2.2",         # Django's recommended MySQL driver
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-django>=4.8", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+include = ["common*", "brewbuddy*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

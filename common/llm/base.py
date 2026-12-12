@@ -1,0 +1,28 @@
+"""Provider-independent LLM interface. To add another provider, implement LLMClient."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Protocol
+
+
+@dataclass(frozen=True)
+class LLMResponse:
+    text: str
+    model: str
+    input_tokens: int
+    # Billed output = visible answer tokens + hidden "thinking" tokens (Gemini bills both as output).
+    output_tokens: int
+    thinking_tokens: int = 0
+
+
+class LLMClient(Protocol):
+    def generate(
+        self,
+        *,
+        model: str,
+        system: str,
+        user: str,
+        temperature: float | None = None,
+        max_output_tokens: int | None = None,
+    ) -> LLMResponse: ...

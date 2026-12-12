@@ -1,0 +1,24 @@
+# Model names and prices. The ONLY place these live — code reads from here.
+# Prices are USD per 1M tokens (Gemini standard tier, paid pricing).
+# TODO(verify): confirm model names with `python scripts/check_models.py` and prices at
+# https://ai.google.dev/gemini-api/docs/pricing on the day the eval runs. Record that date below.
+prices_verified_on: null
+
+usd_to_inr: 88.0   # TODO(verify) exchange rate on the eval day
+
+# Same temperature for baseline and optimized runs, so the comparison is fair.
+temperature: 0.2
+
+models:
+  small:
+    name: gemini-3.1-flash-lite     # TODO(verify)
+    input_per_m: 0.25
+    output_per_m: 1.50
+  large:
+    name: gemini-3.8-flash          # TODO(verify) — note: intro pricing ends 2026-12-31
+    input_per_m: 0.75
+    output_per_m: 3.75
+  embedding:
+    name: gemini-embedding-001      # TODO(verify)
+    input_per_m: 0.15
+    output_per_m: 0.0

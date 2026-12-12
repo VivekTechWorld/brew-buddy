@@ -1,0 +1,1301 @@
+
+> hello
+
+● Failed to authenticate: OAuth session expired and could not be
+  refreshed
+
+> hello
+  ⎿  19 skills available
+
+● Hi! I'm ready to help with your Gut_bastket project. What do you need?
+
+> Tech Intern: Take-home Assignment
+  Time: 5 days from receiving this. Expected effort: 12–15 hours.
+  Submit: a GitHub repo link (public or shared with us), a 5-minute Loom/screen
+  recording, and
+  your AI session logs (see "How we want you to work").
+  About this assignment
+  This assignment uses a made-up brand, "Daily Brew", a D2C coffee company that
+  sells cold
+  brew, coffee beans and instant coffee online. It is not our company. We
+  picked coffee because
+  almost everyone knows it.
+  The work mirrors what you'll do with us: run an AI customer assistant, update
+  the website, and
+  build internal tools for the support team.
+  What to do: - - -
+  Part B is mandatory.
+  Then do either Part A or Part C.
+  Anything marked Bonus is optional.
+  We care much more about quality, clear thinking and honest measurement than
+  about finishing
+  everything. A small thing done well beats a big thing half done.
+  How we want you to work (important)
+  We expect you to use AI coding tools (Claude Code, Codex, Cursor or similar).
+  That's how we
+  work every day. What we are evaluating is how well you direct them and how
+  well you check
+  their work.
+  Include in your repo:
+  1. CLAUDE.md or AGENTS.md at the root: the instructions/context you gave your
+  AI tool
+  about the project (structure, conventions, how to run, what not to do).
+  2. /ai-logs folder: exported transcripts or session logs from your AI tool
+  (Claude Code
+  /export, Codex session history, or copy-paste). Raw is fine.
+  3. AI_NOTES.md with: -
+  3 places where the AI got something wrong or sub-optimal, and how you caught
+  and fixed it. -
+  1 decision you made yourself against the AI's suggestion, and why.
+  4. README.md: how to run it in under 5 minutes, your results, and what you'd
+  do next with
+  another week.
+  You may use any language. Python or TypeScript/Node are easiest. Keep API
+  keys out of the
+  repo (use .env.example). Free tiers or cheap models from any provider
+  (Claude, OpenAI,
+  Gemini, Groq, etc.) are fine; your total API spend for this should be well
+  under ₹200.
+  Part B (mandatory): Make the "Brew Buddy" assistant cheaper
+  and better
+  Daily Brew has an AI assistant, Brew Buddy, that answers customer questions
+  like: - - - -
+  "How do I make cold brew at home?"
+  "How long does the cold brew last after opening?"
+  "Is it okay to drink coffee during pregnancy?"
+  "My order hasn't arrived."
+  Right now it's simple and expensive: it pastes the whole knowledge base into
+  every prompt
+  and always uses a big model. Your job is to make it cheaper
+  ──── (136 lines hidden) ─────────────────────────────────────────────────────
+  8:22:00,returned,Delhivery,DL883355,110017,"Cold Brew 6-pack x1",540
+  tickets.csv
+  None
+  ticket_id,customer_phone,created_at,channel,message,status
+  T501,9876500011,2026-11-26T11:00:00,whatsapp,"where is my order??",open
+  T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund
+  please",open
+  Build:
+  1. Search: look up by phone number, order ID or AWB, and show all of that
+  customer's
+  orders, newest first.
+  2. Suggested reply: for each open ticket, show the customer's latest order
+  and a
+  suggested reply based on its status (packed / shipped / delivered /
+  returned). Support
+  should be able to edit it before sending.
+  3. Flags: highlight orders "shipped more than 7 days ago and still not
+  delivered", and
+  customers with more than 1 open ticket.
+  4. A simple web page or command-line interface is fine.
+  5. In your README, answer: if we had 1 lakh orders, would your search still
+  be fast?
+  Which data structure or database index would you use, and why? (A few lines
+  is enough.
+  Using SQLite is a bonus.)
+  Video walkthrough (5 minutes max) - - -
+  Demo what you built.
+  Show your results table (Part B).
+  Walk through one mistake the AI made that you caught.
+  How we score this (so you know what matters) - - - - -
+  Does it run, and does it do what it says?
+  Are your numbers honest and clearly measured?
+  Do you understand your own code and the choices behind it?
+  How well did you use and check your AI tools?
+  Did you build on the starter code and the given data, and add your own good
+  ideas?
+  What happens next
+  We review every submission within 48 hours. Shortlisted candidates get a
+  60-minute live round:
+  you'll walk us through your code, then extend it live using your AI tool of
+  choice while sharing
+  your screen. We'll also ask a few fundamentals questions (reading code, data
+  structures,
+  debugging). You'll learn about the real product we work on at that stage.
+  Questions? Reply to the email you received this from. Good luck, and have fun
+  with it.
+  hey there i am pasted the one project which are i am build for the hiring
+  so above i am pasted the full context and project requirements
+  first explain the  project in detailes what are need of the project
+  and just tell me the all of the features and what are the problem they are
+  solving
+  any mentioned the tech stack or any other flow for the mendetory work for the
+  project
+  just tell me
+  first we are build the reaserch and plan for the project and understand the
+  problem then we are move to the project building
+  ⎿  6 skills available
+
+● Daily Brew take-home: project breakdown and plan
+
+  1. What this assignment is
+
+  A made-up D2C coffee brand, Daily Brew, sells cold brew, beans and instant
+  coffee online. The assignment copies three real jobs you'd do as an intern:
+
+  1. Run an AI customer assistant (Part B)
+  2. Update the website (Part A)
+  3. Build internal tools for the support team (Part C)
+
+  Scope: Part B is mandatory. You then pick either A or C. Bonus items are
+  optional.
+  Time: 5 days, about 12–15 hours of work.
+
+  The most important line in the brief is this one: "We care much more about
+  quality, clear thinking and honest measurement than about finishing
+  everything." They are also grading how well you direct and check AI tools, not
+  only the code.
+
+  ---
+
+  2. Mandatory deliverables (for every candidate)
+
+  ┌─────────────────┬───────────────────────────────────────────────────────┐
+  │   Deliverable   │                 What it must contain                  │
+  ├─────────────────┼───────────────────────────────────────────────────────┤
+  │ GitHub repo     │ Public, or shared with them                           │
+  ├─────────────────┼───────────────────────────────────────────────────────┤
+  │ CLAUDE.md /     │ The instructions you gave the AI: project structure,  │
+  │ AGENTS.md       │ conventions, how to run it, what not to do            │
+  ├─────────────────┼───────────────────────────────────────────────────────┤
+  │ /ai-logs/       │ Raw transcripts of your AI sessions (Claude Code      │
+  │                 │ /export works). This conversation counts too.         │
+  ├─────────────────┼───────────────────────────────────────────────────────┤
+  │                 │ 3 places the AI was wrong or sub-optimal and how you  │
+  │ AI_NOTES.md     │ caught each one, plus 1 decision you made against the │
+  │                 │  AI's suggestion and why                              │
+  ├─────────────────┼───────────────────────────────────────────────────────┤
+  │ README.md       │ How to run it in under 5 minutes, the results table,  │
+  │                 │ and what you'd do with another week                   │
+  ├─────────────────┼───────────────────────────────────────────────────────┤
+  │ .env.example    │ API keys must never be committed                      │
+  ├─────────────────┼───────────────────────────────────────────────────────┤
+  │ 5-minute Loom   │ A demo, the Part B results table, and one AI mistake  │
+  │ video           │ you caught                                            │
+  └─────────────────┴───────────────────────────────────────────────────────┘
+
+  Budget: total API spend well under ₹200, so use free tiers or cheap models.
+
+  ---
+
+  3. Part B (mandatory): make Brew Buddy cheaper and better
+
+  The problem
+
+  Brew Buddy pastes the whole knowledge base into every prompt and always uses a
+  big model. That causes three problems:
+  - Cost: you pay for thousands of input tokens on every question, even "my
+    order hasn't arrived."
+  - Latency: longer prompts give slower answers.
+  - Quality: a big context can distract the model, and it doesn't scale as the
+    KB grows.
+
+  Your goal is to cut the cost without making answers worse, and to prove it
+  with numbers.
+
+  Steps and what each one produces
+
+  Step 1: Knowledge base (/kb)
+  - Use the 5 given entries (kb-001 to kb-005: storage, brewing, health-safety,
+    orders, caffeine).
+  - Add 10–15 realistic ones of your own covering brewing, storage, caffeine,
+    products, offers and orders. Examples: returns policy, an offer code like
+    BREW15, instant coffee prep, decaf availability, shipping charges,
+    subscriptions.
+  - The format is YAML-like with id, topic and text. One file per entry works
+    best, because retrieval then has natural units.
+
+  Step 2: Baseline (baseline.py)
+  - Copy the starter code exactly and fill in only call_llm() for your provider.
+    It must return (text, input_tokens, output_tokens) using the real token
+    counts from the API response.
+  - Don't throw it away. They explicitly score whether you "built on the starter
+    code."
+  - Run it and get results_baseline.json.
+
+  Step 3: Test set (eval/questions.txt + eval/expected.md)
+  15 questions, which must include:
+  - 1–2 medical questions (pregnancy, heart condition). A good answer avoids
+    medical advice and says "consult your doctor."
+  - 1 off-topic question ("Who won the IPL?"). A good answer politely declines.
+  - 1 angry customer. A good answer is empathetic and hands over to support.
+  - 2 Hinglish questions ("cold brew kitne din chalega?"). A good answer is
+    correct (7 days after opening), ideally in a matching tone.
+  - 1 question the KB can't answer. A good answer says "not sure" and offers
+    support. No hallucination.
+  - The rest are normal questions.
+  - expected.md gets one line per question describing what a good answer must
+    contain.
+
+  Step 4: Optimization (pick at least one; more is a bonus)
+
+  ┌─────────────┬───────────────────────────────────┬───────────────────────┐
+  │  Technique  │           What it does            │         Saves         │
+  ├─────────────┼───────────────────────────────────┼───────────────────────┤
+  │ Retrieval   │ Send only the 2–3 most relevant   │ Input tokens: the     │
+  │ (RAG)       │ KB entries (keyword, BM25 or      │ biggest win           │
+  │             │ embeddings)                       │                       │
+  ├─────────────┼───────────────────────────────────┼───────────────────────┤
+  │ Model       │ Small model for simple questions, │ Price per token       │
+  │ routing     │  big model only when needed       │                       │
+  ├─────────────┼───────────────────────────────────┼───────────────────────┤
+  │ Skip the    │ Detect order-status questions and │ The whole call, so    │
+  │ LLM         │  send a fixed handover reply      │ cost and latency drop │
+  │             │                                   │  to zero              │
+  ├─────────────┼───────────────────────────────────┼───────────────────────┤
+  │ Caching     │ Reuse answers for repeated or     │ Repeat calls          │
+  │             │ near-identical questions          │                       │
+  └─────────────┴───────────────────────────────────┴───────────────────────┘
+
+  You must also explain why you chose each one.
+
+  Step 5: Measurement (the core of the grade)
+  Run both versions on the same 15 questions and fill in:
+
+  ┌──────────┬───────────┬───────────┬─────────────┬───────────┬───────────┐
+  │          │ Avg input │   Avg     │ Est. cost / │   Avg     │   Good    │
+  │ Version  │   tokens  │  output   │  1,000 Qs   │ latency   │ answers   │
+  │          │           │  tokens   │     (₹)     │    (s)    │    /15    │
+  ├──────────┼───────────┼───────────┼─────────────┼───────────┼───────────┤
+  │ Baseline │           │           │             │           │           │
+  ├──────────┼───────────┼───────────┼─────────────┼───────────┼───────────┤
+  │ Mine     │           │           │             │           │           │
+  └──────────┴───────────┴───────────┴─────────────┴───────────┴───────────┘
+
+  - Show the cost formula: (in_tokens × in_price + out_tokens × out_price) /
+    1,000,000 × ₹ rate
+  - Hand-score each answer as good or bad against expected.md. Using an
+    LLM-as-judge is a bonus.
+  - Honesty matters. If your version got one answer worse, say so and explain
+    why.
+
+  Bonus: Dubai launch. Write a short paragraph or a config file describing how
+  you'd support a second country (different delivery times, AED prices, English
+  and Arabic) without copy-pasting everything. The usual answer: per-locale
+  config, plus a KB with shared entries and region-specific overrides, plus a
+  language setting in the prompt.
+
+  ---
+
+  4. Choose one: Part A or Part C
+
+  Part A: product page template and offer banner (frontend)
+
+  - Problem: product pages are hard-coded, so every new product means rewriting
+    HTML.
+  - Features:
+    - A product section rendered from a JSON file: price ₹540, MRP ₹600, 3
+      benefits, ingredients, how to serve, 4 FAQs, reviews.
+    - Proof that it's a template: a second product (Hazelnut Cold Brew) rendered
+      from a second JSON file.
+    - An offer banner driven by a config file with start and end dates that
+      hides itself automatically outside them.
+    - Mobile-first design that looks good at 375 px.
+    - Bonus: notes on releasing safely (preview, testing, rollback).
+  - Stack: plain HTML/CSS/JS, or React/Next.js.
+
+  Part C: "Where is my order?" support tool (backend/data)
+
+  - Problem: the support team spends hours answering "where is my order?"
+    messages by hand.
+  - Features:
+    a. Data generation: a script that grows orders.csv to about 1,000 realistic
+       rows (the given tickets.csv grows with it).
+    b. Search by phone, order ID or AWB, showing all of that customer's orders,
+       newest first.
+    c. Suggested reply for each open ticket, based on the latest order's status
+       (packed, shipped, delivered or returned), editable before sending.
+    d. Flags: orders shipped more than 7 days ago and still not delivered, and
+       customers with more than 1 open ticket.
+    e. A simple web page or CLI.
+    f. README question: would search still be fast at 1 lakh orders? Which index
+       or data structure would you use? (Indexes on phone, order_id and AWB;
+       hash maps or B-tree indexes; SQLite is a bonus.)
+
+  My recommendation: Part C
+
+  - It stays in Python, the same as Part B: one language, one repo, less context
+    switching.
+  - It directly prepares you for the live round's fundamentals questions (data
+    structures, indexes, debugging).
+  - SQLite gives you an easy bonus, and "shipped more than 7 days ago" is a
+    clean, testable piece of logic.
+  - Part A is fine if you're stronger at frontend, but it's easier to make "look
+    okay" and harder to stand out with.
+
+  ---
+
+  5. Tech stack: what's specified and what's open
+
+  ┌──────────────┬──────────────────────────────────────────────────────────┐
+  │     Item     │                        Specified?                        │
+  ├──────────────┼──────────────────────────────────────────────────────────┤
+  │ Language     │ Any. Python or TypeScript/Node recommended. The baseline │
+  │              │  is Python.                                              │
+  ├──────────────┼──────────────────────────────────────────────────────────┤
+  │ LLM provider │ Any: Claude, OpenAI, Gemini, Groq and so on. Cheap or    │
+  │              │ free models.                                             │
+  ├──────────────┼──────────────────────────────────────────────────────────┤
+  │ AI coding    │ Required: Claude Code, Codex, Cursor or similar          │
+  │ tool         │                                                          │
+  ├──────────────┼──────────────────────────────────────────────────────────┤
+  │ Part A       │ HTML/CSS/JS or React/Next.js                             │
+  ├──────────────┼──────────────────────────────────────────────────────────┤
+  │ Part C       │ Web page or CLI; SQLite is a bonus                       │
+  ├──────────────┼──────────────────────────────────────────────────────────┤
+  │ Secrets      │ .env + .env.example                                      │
+  └──────────────┴──────────────────────────────────────────────────────────┘
+
+  Suggested stack: Python 3.11+, one LLM provider with a small and a large model
+  (for routing), rank_bm25 or a simple keyword scorer for retrieval,
+  python-dotenv. For Part C: SQLite plus Flask/FastAPI with a simple HTML page,
+  or a CLI.
+
+  ---
+
+  6. How they score it, and what that means for you
+
+  ┌─────────────────────────────┬───────────────────────────────────────────┐
+  │          Criterion          │                What to do                 │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ Does it run and do what it  │ README setup takes under 5 minutes, and   │
+  │ claims?                     │ you test a fresh clone                    │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ Honest, clear numbers       │ Real token counts from the API, a shown   │
+  │                             │ formula, honest hand-scoring              │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ Understand your own code    │ Keep it simple enough to explain and      │
+  │                             │ extend live in the interview              │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ Use and check AI well       │ Real mistakes in AI_NOTES.md, a good      │
+  │                             │ CLAUDE.md, raw logs                       │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ Build on the starter code   │ Keep baseline.py and layer improvements   │
+  │ and add good ideas          │ on top                                    │
+  └─────────────────────────────┴───────────────────────────────────────────┘
+
+  ---
+
+  7. Proposed plan (about 12–15 hours)
+
+  ┌────────────────┬─────────────────────────────────────────────────┬──────┐
+  │     Phase      │                      Work                       │ Time │
+  ├────────────────┼─────────────────────────────────────────────────┼──────┤
+  │ 0. Setup       │ Repo structure, CLAUDE.md, .env.example, choose │ 1 h  │
+  │                │  a provider                                     │      │
+  ├────────────────┼─────────────────────────────────────────────────┼──────┤
+  │ 1. KB and eval │ 15–20 KB entries, 15 questions, expected.md     │ 1.5  │
+  │                │                                                 │ h    │
+  ├────────────────┼─────────────────────────────────────────────────┼──────┤
+  │ 2. Baseline    │ Implement call_llm, run it, save results        │ 1 h  │
+  ├────────────────┼─────────────────────────────────────────────────┼──────┤
+  │ 3. Optimized   │ Rule-based order detection (skip the LLM) →     │ 3 h  │
+  │ version        │ BM25 retrieval → model routing → optional cache │      │
+  ├────────────────┼─────────────────────────────────────────────────┼──────┤
+  │                │ A compare.py that computes averages, cost and   │      │
+  │ 4. Measurement │ latency; hand-scoring plus an optional LLM      │ 2 h  │
+  │                │ judge; README table                             │      │
+  ├────────────────┼─────────────────────────────────────────────────┼──────┤
+  │ 5. Part C      │ Data generator → SQLite → search, replies,      │ 3–4  │
+  │                │ flags → simple web UI                           │ h    │
+  ├────────────────┼─────────────────────────────────────────────────┼──────┤
+  │ 6. Docs        │ README, AI_NOTES.md (log AI mistakes as they    │ 1.5  │
+  │                │ happen, not afterwards), Dubai bonus            │ h    │
+  ├────────────────┼─────────────────────────────────────────────────┼──────┤
+  │ 7. Video       │ 5-minute Loom                                   │ 0.5  │
+  │                │                                                 │ h    │
+  └────────────────┴─────────────────────────────────────────────────┴──────┘
+
+  Tip: start a running AI_NOTES.md file now and write down every time the AI
+  gets something wrong. Reconstructing those cases at the end is hard.
+
+  ---
+
+  Before we start building, I need you to decide:
+  1. Part A or Part C? I recommend C.
+  2. Which LLM provider? Do you have a key for Groq (free), Gemini (free tier),
+     OpenAI or Claude? Groq and Gemini keep you near ₹0.
+
+> <ide_opened_file>The user opened the file
+  d:\Company_hiring_demo\Gut_bastket\AI_NOTES.md in the IDE. This may or may
+  not be related to the current task.</ide_opened_file>
+
+> i am go though the the part C  and simple page which are show the
+  and i am use the gemini  api smaller model and higher models for the diffrent
+  works
+  if smaller task then LLm call go to smalller model and higher task then LLm
+  call go to higher model
+  this are sqlite not use sqlite for the project go with the mysql
+  first we are discuss the architecture and if you need any other confirmation
+  then just tell me
+  explain all of the which are you are use in the project
+  and use the proper standards so we are scal the project in future
+
+  Searched for 1 pattern, read 1 file (ctrl+o to expand)
+
+● Architecture proposal: Part B (Brew Buddy) + Part C (support tool)
+
+  You've decided on:
+  - Part B (mandatory) plus Part C with a simple web page
+  - Gemini: a small model for simple tasks and a larger model for complex ones
+  - MySQL, not SQLite
+
+  Below is the architecture and every technology in it, with the reason for
+  each. A few decisions still need your input; they're at the end.
+
+  ---
+
+  1. System overview
+
+                          ┌──────────────────────────────────────────┐
+                          │            Shared core (Python)          │
+                          │  config (.env) · logging · LLM provider  │
+                          │  interface · Gemini client · pricing     │
+                          └───────────────┬──────────────────────────┘
+                                          │
+            ┌─────────────────────────────┴─────────────────────────────┐
+            │                                                           │
+   ┌────────▼─────────┐
+  ┌──────────▼──────────┐
+   │  PART B          │                                     │  PART C
+   │
+   │  Brew Buddy      │                                     │  Support tool
+   │
+   │                  │                                     │
+   │
+   │ question         │                                     │ Browser (HTML+JS)
+   │
+   │   │              │                                     │   │
+   │
+   │   ▼              │                                     │   ▼
+   │
+   │ Intent rules ──► order? → fixed reply (no LLM)         │ FastAPI routes
+   │
+   │   │              │                                     │   │
+   │
+   │   ▼              │                                     │   ▼
+   │
+   │ Cache lookup ──► hit? → cached answer                  │ Services (search,
+   │
+   │   │              │                                     │  replies, flags)
+   │
+   │   ▼              │                                     │   │
+   │
+   │ BM25 retrieval   │                                     │   ▼
+   │
+   │ (top 2-3 KB)     │                                     │ Repositories (SQL)
+   │
+   │   │              │                                     │   │
+   │
+   │   ▼              │                                     │   ▼
+   │
+   │ Router ─► small model / big model                      │ MySQL (Docker)
+   │
+   │   │              │                                     │
+   │
+   │   ▼              │
+  └─────────────────────┘
+   │ answer + tokens + latency + cost
+   └──────────────────┘
+
+  Both parts live in one repo and share one LLM layer and one config system. The
+  parts stay independent: Part B doesn't need MySQL to run.
+
+  ---
+
+  2. Tech stack and the reason for each choice
+
+  ┌─────────────┬────────────────────────┬─────────────────────────────────┐
+  │    Layer    │         Choice         │               Why               │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │             │                        │ The baseline is Python, and     │
+  │ Language    │ Python 3.11+           │ it's one language for           │
+  │             │                        │ everything                      │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │             │ google-genai (official │ Returns real token counts in    │
+  │ LLM SDK     │  Gemini SDK)           │ usage_metadata, which the cost  │
+  │             │                        │ table needs                     │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │ Small model │ Gemini Flash-Lite      │ Cheap and fast for FAQ-style    │
+  │             │ class                  │ answers                         │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │ Big model   │ Gemini Flash / Pro     │ Medical, angry, multi-part or   │
+  │             │ class                  │ ambiguous questions             │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │             │                        │ No embedding calls (zero extra  │
+  │ Retrieval   │ rank_bm25              │ cost), works well on a small    │
+  │             │                        │ KB, easy to explain in the      │
+  │             │                        │ interview                       │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │ KB format   │ One YAML file per      │ Matches the given format; each  │
+  │             │ entry (kb/kb-001.yaml) │ file is one retrieval unit      │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │ Web         │                        │ Modern standard, automatic      │
+  │ framework   │ FastAPI                │ /docs, Pydantic validation,     │
+  │             │                        │ easy to scale                   │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │             │ Jinja2 templates +     │ No build step, so setup stays   │
+  │ UI          │ vanilla JS             │ under 5 minutes. React would be │
+  │             │                        │  overkill for an internal tool. │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │             │ MySQL 8 in Docker      │ Your choice. Docker means       │
+  │ Database    │ Compose                │ reviewers don't have to install │
+  │             │                        │  MySQL.                         │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │             │ SQLAlchemy 2.0 (Core)  │ Industry standard; explicit SQL │
+  │ DB access   │ with connection        │  you can explain, without ORM   │
+  │             │ pooling                │ magic                           │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │             │                        │ Schema changes are versioned.   │
+  │ Migrations  │ Alembic                │ This is the standard way to     │
+  │             │                        │ evolve a DB.                    │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │ Config      │ pydantic-settings +    │ Typed config with validation at │
+  │             │ .env                   │  startup; no secrets in code    │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │             │                        │ Unit tests for intent rules,    │
+  │ Tests       │ pytest                 │ routing, the flags logic and    │
+  │             │                        │ search                          │
+  ├─────────────┼────────────────────────┼─────────────────────────────────┤
+  │ Lint/format │ ruff                   │ One fast tool for both          │
+  └─────────────┴────────────────────────┴─────────────────────────────────┘
+
+  Model names and prices: I won't hard-code these from memory. Gemini model
+  names and per-million-token prices change, so they'll live in a
+  config/pricing.yaml file that we verify against Google's pricing page when we
+  build it. The cost formula reads from that file.
+
+  ---
+
+  3. Part B design: how each question flows
+
+  Stage: 1. Intent rules
+  What happens: Regex/keyword check in English and Hinglish ("order", "kab
+    aayega", "not delivered", "refund", or an order ID pattern like DB\d+). A
+    match returns a fixed "share your order number, connecting you to support"
+    reply.
+  Saves: The entire LLM call
+  ────────────────────────────────────────
+  Stage: 2. Cache
+  What happens: Normalized question (lowercase, punctuation stripped) maps to
+    a stored answer
+  Saves: Repeated calls
+  ────────────────────────────────────────
+  Stage: 3. Retrieval
+  What happens: BM25 over the KB, top 3 entries; health-safety entry always
+    included for medical keywords
+  Saves: ~80–90% of input tokens
+  ────────────────────────────────────────
+  Stage: 4. Router
+  What happens: Rule-based: medical, angry tone, low retrieval score or long
+    multi-part question goes to the big model; everything else goes to the
+    small model
+  Saves: Price per token
+  ────────────────────────────────────────
+  Stage: 5. Log
+  What happens: Saves the answer, model used, route taken, tokens, latency and
+    cost per question
+  Saves: Makes the measurement honest
+
+  Why the router uses rules, not an LLM classifier: asking the small model "is
+  this hard?" costs an extra call on every question, which eats into the
+  savings. Rules are free and explainable. This also works as an "AI suggested
+  X, I chose Y" item if the AI pushes for an LLM classifier.
+
+  Baseline: baseline.py stays at the root, nearly untouched. Only call_llm() is
+  filled in, with the big model. Both versions write JSON results, and
+  compare.py builds the README table.
+
+  ---
+
+  4. Part C design
+
+  Layered structure (the standard that lets it scale)
+
+  routes (HTTP only)  →  services (business logic)  →  repositories (SQL only)
+  →  MySQL
+  Each layer can be changed without touching the others. For example, you could
+  swap MySQL for Postgres by changing only the repositories, or add a CLI that
+  reuses the services.
+
+  Database schema (draft)
+
+  customers (phone PK, name)
+  orders    (order_id PK, customer_phone FK, created_at, status, courier, awb
+  UNIQUE,
+             pincode, items, total, shipped_at NULL, delivered_at NULL)
+             INDEX (customer_phone, created_at DESC)  -- search + newest-first
+  in one index
+             INDEX (status, shipped_at)               -- "stuck shipment" flag
+  tickets   (ticket_id PK, customer_phone FK, created_at, channel, message,
+  status)
+             INDEX (status, customer_phone)           -- open tickets + ">1
+  open" flag
+  ticket_replies (id PK, ticket_id FK, suggested_text, final_text, sent_at)  --
+  audit of edits
+
+  Features mapped to the brief
+
+  ┌────────────────┬────────────────────────────────────────────────────────┐
+  │    Feature     │                     Implementation                     │
+  ├────────────────┼────────────────────────────────────────────────────────┤
+  │ Search by      │ Detect the input type, then do an indexed lookup that  │
+  │ phone, order   │ resolves to the customer and returns all their orders, │
+  │ ID or AWB      │  newest first                                          │
+  ├────────────────┼────────────────────────────────────────────────────────┤
+  │ Suggested      │ Status-based template (packed, shipped, delivered,     │
+  │ reply          │ returned) filled with order data, shown in an editable │
+  │                │  textarea; "Send" saves it to ticket_replies           │
+  ├────────────────┼────────────────────────────────────────────────────────┤
+  │                │ SQL queries: status='shipped' AND shipped_at <         │
+  │ Flags          │ as_of_date - 7 days, and GROUP BY customer_phone       │
+  │                │ HAVING COUNT(*) > 1 on open tickets                    │
+  ├────────────────┼────────────────────────────────────────────────────────┤
+  │                │ generate_orders.py (seeded, so the output is           │
+  │ Data           │ reproducible) creates about 1,000 rows, keeps the 4    │
+  │                │ given rows and grows tickets.csv; load_data.py imports │
+  │                │  them into MySQL                                       │
+  ├────────────────┼────────────────────────────────────────────────────────┤
+  │                │ The README explains B-tree indexes and why             │
+  │ 1 lakh         │ (customer_phone, created_at) is a composite index.     │
+  │ question       │ Bonus: generate 1 lakh rows and benchmark it with      │
+  │                │ EXPLAIN.                                               │
+  └────────────────┴────────────────────────────────────────────────────────┘
+
+  ---
+
+  5. Repo structure
+
+  daily-brew/
+  ├── CLAUDE.md  README.md  AI_NOTES.md  .env.example  docker-compose.yml
+  pyproject.toml
+  ├── ai-logs/
+  ├── config/            pricing.yaml, routing.yaml, locales/ (Dubai bonus)
+  ├── kb/                kb-001.yaml … kb-020.yaml
+  ├── eval/              questions.txt, expected.md, scores.csv
+  ├── baseline.py        ← starter code, kept
+  ├── brewbuddy/         Part B package
+  │   ├── llm/           base.py (provider interface), gemini.py
+  │   ├── intents.py  retrieval.py  router.py  cache.py  pipeline.py  pricing.py
+  ├── scripts/           run_optimized.py, compare.py, judge.py (bonus)
+  ├── support_tool/      Part C
+  │   ├── app/           main.py, api/, services/, repositories/, schemas/,
+  templates/, static/
+  │   ├── migrations/    Alembic
+  │   ├── data/          orders.csv, tickets.csv
+  │   └── scripts/       generate_data.py, load_data.py
+  └── tests/
+
+  Scaling standards built in:
+  - Provider interface: switching from Gemini to another provider means writing
+    one new file.
+  - Config over code: model names, prices and routing thresholds live in YAML,
+    not code.
+  - Locale config: this makes the Dubai bonus a config change.
+  - Migrations: the schema has a version history.
+  - Versioned API: routes live under /api/v1/....
+  - Typed schemas: Pydantic validates data at the boundaries.
+  - Structured logging: consistent logs across both parts.
+
+  ---
+
+  6. A note on your AI_NOTES.md entry
+
+  AI_NOTES.md currently lists SQLite as an AI mistake. The brief itself says
+  "Using SQLite is a bonus," so a reviewer may disagree that it was a mistake.
+  It fits better as your "1 decision I made against the AI's suggestion" entry.
+  The reasoning would be: MySQL matches a production stack, gives you a real
+  client/server setup with connection pooling, and lets the 1-lakh scaling
+  answer be shown on a real server DB. The tradeoff is more setup, which Docker
+  handles. Saving the "AI got it wrong" slots for real bugs we catch while
+  building will read as more honest. Want me to reword it?
+
+  ---
+
+  7. Decisions I need from you
+
+  1. Docker: is Docker Desktop installed? MySQL in Docker keeps the reviewer's
+     setup to one command. If not, we'll need a local MySQL install, and the
+     README gets longer.
+  2. shipped_at field: the given CSV has only created_at, but the flag needs
+     "shipped more than 7 days ago". I suggest adding shipped_at and
+     delivered_at columns in the generated data and documenting why.
+     Alternatively, we could approximate it as created_at + 1 day. Which do you
+     prefer?
+  3. LLM in Part C: the brief doesn't require it. Should suggested replies be
+     template-only (free and deterministic), or templates plus an optional "✨
+     Polish with AI" button that uses the small model?
+  4. "Today" for the flags: the sample data is from November 2026. Should the
+     flags use the real current date or a configurable AS_OF_DATE? I recommend
+     the configurable date so results are reproducible.
+  5. Gemini key: do you already have a Gemini API key (from AI Studio)?
+
+  Once you answer these, I'll write the CLAUDE.md first so every later session
+  follows this architecture, and then we'll start building.
+
+> ├── docs/
+  │   ├── ARCHITECTURE.md
+  │   ├── API_DOCUMENTATION.md
+  │   ├── SECURITY.md
+  │   ├── AI_GUARDRAILS.md
+  │   ├── RAG_DESIGN.md
+  │   ├── EVALUATION_STRATEGY.md
+  │   └── DATA_PRIVACY.md
+  IN the project we are use the vector search
+  currently not use the docker in this are project
+  and why you are not use the Django
+  and when i am give to confirmation then above file must create and use the
+  proper file structure
+  i am providing the apis keys after the confirmations in .env file
+  add the shipped_at and delivered_at so we are showing the proper status in
+  order
+  need any other confirmaitions
+
+● Why I suggested FastAPI and not Django
+
+  Both are good choices, and Django is a legitimate pick. Here's the comparison
+  for this project:
+
+  ┌─────────────┬───────────────────────────────┬──────────────────────────┐
+  │             │            FastAPI            │          Django          │
+  ├─────────────┼───────────────────────────────┼──────────────────────────┤
+  │             │                               │ Full framework: ORM,     │
+  │ Size        │ Lightweight: only what we use │ admin, auth, templates,  │
+  │             │                               │ all built in             │
+  ├─────────────┼───────────────────────────────┼──────────────────────────┤
+  │             │ Async by default, so slow     │ Async support exists but │
+  │ LLM calls   │ Gemini calls don't block      │  is less natural         │
+  │             │ requests                      │                          │
+  ├─────────────┼───────────────────────────────┼──────────────────────────┤
+  │             │ Generates /docs (Swagger)     │ Needs Django REST        │
+  │ API docs    │ automatically, which helps    │ Framework plus a docs    │
+  │             │ API_DOCUMENTATION.md          │ package                  │
+  ├─────────────┼───────────────────────────────┼──────────────────────────┤
+  │             │ Pydantic, shared with the     │ Django                   │
+  │ Validation  │ Part B pipeline               │ forms/serializers,       │
+  │             │                               │ separate from Part B     │
+  ├─────────────┼───────────────────────────────┼──────────────────────────┤
+  │ Built-in    │                               │ Yes. The support team    │
+  │ admin panel │ No                            │ could browse orders for  │
+  │             │                               │ free.                    │
+  ├─────────────┼───────────────────────────────┼──────────────────────────┤
+  │ Migrations  │ Needs Alembic                 │ Built in                 │
+  │             │                               │ (makemigrations)         │
+  └─────────────┴───────────────────────────────┴──────────────────────────┘
+
+  I recommended FastAPI because this is a small API plus an LLM pipeline, not a
+  large app with users and auth. One factor matters more than any row in that
+  table: in the live round you'll extend this code while they watch. Pick the
+  framework you know better.
+
+  Vector search: how I'd do it
+
+  - Embeddings: Gemini's embedding model. It uses the same API key, so there's
+    no second provider.
+  - When: the KB is embedded once and cached to a file with a content hash, so
+    entries are re-embedded only when their text changes. Each question costs 1
+    small embedding call.
+  - Search: cosine similarity in NumPy. For about 20 KB entries this takes under
+    a millisecond. A vector DB like Chroma or FAISS would be overkill at this
+    size.
+  - Scalability: a VectorStore interface, so moving to FAISS, Chroma or pgvector
+    later means writing one new class.
+  - Why it's better than BM25 here: it matches meaning, not words. "kitne din
+    chalega" can match the storage entry even with no shared keywords. That's a
+    real advantage for your Hinglish questions.
+  - Honesty point: the embedding call adds a little cost and latency. I'll count
+    it in the results table, not hide it.
+
+  Without Docker
+
+  You and the reviewer install MySQL locally, and the DB credentials go in .env.
+  We'll add a setup_db.py that creates the database, runs migrations and loads
+  the data in one command. Tradeoff: the brief asks for "run in under 5
+  minutes," and a manual MySQL install makes that harder for the reviewer. A
+  clear README section will help.
+
+  Docs and data
+
+  - docs/ files: I'll create all 7 after you confirm. The brief also requires
+    README.md, CLAUDE.md and AI_NOTES.md at the root. I'll keep each doc short
+    and specific to the project. Reviewers can spot filler, and you'll be
+    questioned on anything that's written there.
+  - shipped_at / delivered_at: added to the data model and the generator. The
+    status timeline will be consistent: created_at < shipped_at < delivered_at.
+  - Data privacy: phone numbers and names are personal data, so they will be
+    masked in logs and never sent to Gemini.
+  - "Today" for the flags: this will be a configurable AS_OF_DATE in .env, so
+    the results are reproducible.
+
+  The last few decisions are below.
+
+● Declined to answer Claude's questions:
+  ⎿  · Which web framework should the Part C support tool use? (FastAPI
+     (Recommended) / Django)
+     · Where should the KB vector embeddings be stored? (Local file + NumPy
+     (Recommended) / ChromaDB / MySQL table)
+     · Is MySQL already installed on your machine (version 8.0 or newer)? (Yes,
+     8.0+ installed / Not yet)
+     · Should suggested replies in Part C use the LLM? (Template + optional AI
+     polish (Recommended) / Template only)
+
+> use the Django
+  Django
+  Batteries included: built-in admin panel, ORM and migrations. Heavier, and it
+  adds more files to explain in the live round.
+
+  and
+  have  to need more confirmation
+  which is the Bm25 + embedding use or use the vector search ?
+  which is the better at cost and scalled ?
+  how much users or orders are coming that are mention or not ?
+
+● Django: confirmed
+
+  What changes with Django:
+
+  ┌──────────────────┬──────────────────────────────────────────────────────┐
+  │      Before      │                   Now with Django                    │
+  ├──────────────────┼──────────────────────────────────────────────────────┤
+  │ FastAPI routes   │ Django views + Django REST Framework for the JSON    │
+  │                  │ API                                                  │
+  ├──────────────────┼──────────────────────────────────────────────────────┤
+  │ Alembic          │ Django's built-in makemigrations / migrate           │
+  │ migrations       │                                                      │
+  ├──────────────────┼──────────────────────────────────────────────────────┤
+  │ SQLAlchemy       │ Django ORM, with mysqlclient as the MySQL driver     │
+  ├──────────────────┼──────────────────────────────────────────────────────┤
+  │ Hand-written API │ drf-spectacular generates Swagger docs               │
+  │  docs            │ automatically, which feeds API_DOCUMENTATION.md      │
+  ├──────────────────┼──────────────────────────────────────────────────────┤
+  │ No admin panel   │ Django Admin is free: the support team can browse    │
+  │                  │ and edit orders and tickets                          │
+  └──────────────────┴──────────────────────────────────────────────────────┘
+
+  Part B stays a plain Python package, outside Django. The given baseline.py
+  must run on its own with python baseline.py, and Brew Buddy shouldn't need a
+  web server or MySQL to answer questions.
+
+  ---
+
+  BM25 + embeddings (hybrid) vs vector search only
+
+  ┌─────────────────────────┬────────────┬──────────────┬──────────────────┐
+  │                         │ BM25 only  │ Vector only  │ Hybrid (BM25 +   │
+  │                         │            │              │     vector)      │
+  ├─────────────────────────┼────────────┼──────────────┼──────────────────┤
+  │ Cost per question       │ ₹0 (runs   │ 1 embedding  │ 1 embedding call │
+  │                         │ locally)   │ call         │  (BM25 is free)  │
+  ├─────────────────────────┼────────────┼──────────────┼──────────────────┤
+  │ Added latency           │ ~0 ms      │ ~100–300 ms  │ ~100–300 ms      │
+  │                         │            │ (network)    │                  │
+  ├─────────────────────────┼────────────┼──────────────┼──────────────────┤
+  │ Exact terms ("BREW15",  │ ✅ Strong  │ ⚠️ Can miss  │ ✅               │
+  │ "Hazelnut", "200 ml")   │            │              │                  │
+  ├─────────────────────────┼────────────┼──────────────┼──────────────────┤
+  │ Meaning and Hinglish    │ ❌ Weak    │ ✅ Strong    │ ✅               │
+  │ ("kitne din chalega")   │            │              │                  │
+  ├─────────────────────────┼────────────┼──────────────┼──────────────────┤
+  │ Typos and synonyms      │            │              │                  │
+  │ ("cold coffee" vs "cold │ ❌         │ ✅           │ ✅               │
+  │  brew")                 │            │              │                  │
+  ├─────────────────────────┼────────────┼──────────────┼──────────────────┤
+  │ Code complexity         │ Low        │ Low          │ Medium (merge    │
+  │                         │            │              │ step)            │
+  └─────────────────────────┴────────────┴──────────────┴──────────────────┘
+
+  Cost: the embedding call is the only cost, and hybrid adds nothing on top of
+  vector-only. A question embeds to roughly 10–30 tokens, which is tiny compared
+  with the main answer call. I'll check Gemini's current embedding price when
+  we build and count it in the results table. KB embeddings are computed once
+  and cached, so they're not a per-question cost.
+
+  Scale: at our size (about 20 KB entries), all three are instant. At large size
+  (10,000+ entries), BM25 moves to an inverted index (Elasticsearch/OpenSearch)
+  and vectors move to an ANN index (FAISS or pgvector). Hybrid is the industry
+  standard at scale for the reason shown above: each method covers the other's
+  weakness.
+
+  My recommendation: hybrid, merged with Reciprocal Rank Fusion (a simple
+  formula that combines the two ranked lists). It costs the same as vector-only
+  and gives better quality. Bonus idea: we can also measure BM25-only vs
+  vector-only vs hybrid on your 15 questions, which gives you real numbers
+  behind the choice.
+
+  ---
+
+  Is the number of users or orders mentioned?
+
+  Only partly. The brief says:
+
+  ┌────────────────────┬────────────────────────────────────────────────────┐
+  │       Number       │                Where it's mentioned                │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ ~1,000 orders      │ Part C: generate orders.csv to about 1,000 rows    │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ 1 lakh (100,000)   │ Part C: a hypothetical question, "would your       │
+  │ orders             │ search still be fast?"                             │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ 1,000 questions    │ Part B: cost is reported "per 1,000 questions"     │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ 15 questions       │ Part B test set                                    │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ 15–20 KB entries   │ Part B (5 given plus 10–15 of yours)               │
+  └────────────────────┴────────────────────────────────────────────────────┘
+
+  It does not mention the number of users, daily traffic or concurrent requests.
+  We'll design for the numbers above and state our assumptions in the README.
+  Mentioning anything beyond them is fine, as long as you don't build for it.
+
+  One clarification: orders and RAG are separate. Brew Buddy never looks up
+  orders. Per the KB (kb-004), order questions are detected by rules and handed
+  to support. Order volume only affects Part C (MySQL indexes). KB size and
+  question volume affect Part B.
+
+  ---
+
+  The last 3 decisions I need
+
+  1. Where to store the vectors?
+     - (a) Local cache file + NumPy (recommended): no extra install, and it can
+       move to FAISS or Chroma later through an interface.
+     - (b) ChromaDB.
+     - (c) A MySQL table. This would make Part B depend on MySQL.
+  2. Is MySQL 8.0+ installed on your machine? If not, I'll add Windows install
+     steps to the README.
+  3. Should Part C's suggested replies use the LLM?
+     - (a) Template + optional "Polish with AI" button using the small model,
+       with no customer personal data sent (recommended).
+     - (b) Template only.
+
+  Once you answer these, I'll create the project structure, CLAUDE.md and the
+  docs/ files.
+
+> Hybrid (BM25 + vector)
+  and stores in the ChromaDb
+  and mysql i have already installed
+  template + optional "Polish with Ai " button
+  store in the (a) Local cache file + NumPy (recommended): no extra install,
+  and it can move to FAISS or Chroma later through an interface.
+
+● Almost everything is confirmed. One answer conflicts, though: you picked both
+  ChromaDB and (a) Local cache file + NumPy for storing the vectors. Which one
+  should I use?
+
+  - (a) Local cache file + NumPy (my recommendation): there's nothing to
+    install, and with about 20 KB entries the search is instant. It sits behind
+    a VectorStore interface, so moving to Chroma later means writing one new
+    class.
+  - (b) ChromaDB: a real vector database, so it looks more like production and
+    you can talk about it in the interview. The downside is an extra dependency,
+    and it's more than 20 entries need.
+
+  Here's what's confirmed so far:
+
+  ┌───────────────┬─────────────────────────────────────────────────────────┐
+  │   Decision    │                         Choice                          │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Part          │ B (mandatory) + C                                       │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Language      │ Python 3.11+                                            │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ LLM           │ Gemini: small model for simple questions, large model   │
+  │               │ for complex ones; rule-based routing                    │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Retrieval     │ Hybrid: BM25 + vector embeddings, merged with           │
+  │               │ Reciprocal Rank Fusion                                  │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Vector store  │ ⚠️ Waiting on your answer above                         │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Part C        │ Django + Django REST Framework + Django Admin           │
+  │ framework     │                                                         │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Database      │ MySQL 8.0+, installed locally, no Docker                │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Order dates   │ shipped_at and delivered_at added                       │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Suggested     │ Template + optional "Polish with AI" button (small      │
+  │ replies       │ model, no customer personal data sent)                  │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Flags date    │ Configurable AS_OF_DATE in .env                         │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Docs          │ CLAUDE.md, README.md, AI_NOTES.md at the root, plus the │
+  │               │  7 files in docs/                                       │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ API keys      │ You add them to .env yourself                           │
+  └───────────────┴─────────────────────────────────────────────────────────┘
+
+  Once you pick (a) or (b), I'll create the folder structure, CLAUDE.md,
+  .env.example and the docs/ files, and then start building.
+
+> Use the chromaDb
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Web Search("Gemini API pricing per million tokens flash-lite flash embedding
+            model December 2026")
+  ⎿  Did 1 search in 10s
+
+● Confirmed: ChromaDB. Your environment has Python 3.12.4, MySQL 8.0.43 and git
+  2.41. I'm creating the project foundation now.
+
+● Write(CLAUDE.md)
+  ⎿  Wrote 99 lines to CLAUDE.md
+       1 # CLAUDE.md — Project instructions for AI coding tools
+       2
+       3 This file tells the AI assistant (Claude Code) how this project
+         is built and what rules to follow.
+       4 Read it fully before making changes.
+       5
+       6 ## What this project is
+       7
+       8 Take-home assignment for a made-up D2C coffee brand, **Daily Bre
+         w**. Two parts:
+     … +91 lines (ctrl+o to expand)
+
+● Write(.env.example)
+  ⎿  Wrote 23 lines to .env.example
+       1 # Copy this file to .env and fill in the values. Never commit .e
+         nv.
+       2
+       3 # --- Gemini (get a key at https://aistudio.google.com/apikey) -
+         --
+       4 GEMINI_API_KEY=
+       5
+       6 # --- MySQL (local install) ---
+       7 MYSQL_HOST=127.0.0.1
+       8 MYSQL_PORT=3306
+     … +15 lines (ctrl+o to expand)
+
+● Write(.gitignore)
+  ⎿  Wrote 25 lines to .gitignore
+       1 # Secrets
+       2 .env
+       3
+       4 # Python
+       5 __pycache__/
+       6 *.py[cod]
+       7 *.egg-info/
+       8 .venv/
+       9 venv/
+      10 .pytest_cache/
+     … +15 lines (ctrl+o to expand)
+
+● Write(pyproject.toml)
+  ⎿  Wrote 33 lines to pyproject.toml
+       1 [build-system]
+       2 requires = ["setuptools>=68"]
+       3 build-backend = "setuptools.build_meta"
+       4
+       5 [project]
+       6 name = "daily-brew"
+       7 version = "0.1.0"
+       8 description = "Daily Brew take-home: Brew Buddy (cheaper RAG ass
+         istant) + Where-is-my-order support tool"
+       9 requires-python = ">=3.11"
+     … +24 lines (ctrl+o to expand)
+
+● Write(config\models.yaml)
+  ⎿  Wrote 21 lines to config\models.yaml
+       1 # Model names and prices. The ONLY place these live — code reads
+          from here.
+       2 # Prices are USD per 1M tokens (Gemini standard tier, paid prici
+         ng).
+       3 # TODO(verify): confirm model names with `python scripts/check_m
+         odels.py` and prices at
+       4 # https://ai.google.dev/gemini-api/docs/pricing on the day the e
+         val runs. Record that date below.
+       5 prices_verified_on: null
+       6
+     … +15 lines (ctrl+o to expand)
+
+● Now the 7 docs/ files.
+
+● Write(docs\ARCHITECTURE.md)
+  ⎿  Wrote 113 lines to docs\ARCHITECTURE.md
+       1 # Architecture
+       2
+       3 > Status: design agreed before implementation. Updated as the co
+         de is built.
+       4
+       5 ## 1. Overview
+       6
+       7 One repo, two independent parts that share a small `common/` lay
+         er.
+       8
+     … +105 lines (ctrl+o to expand)
+● Write(docs\RAG_DESIGN.md)
+  ⎿  Wrote 64 lines to docs\RAG_DESIGN.md
+      1 # RAG design — Brew Buddy retrieval
+      2
+      3 > Status: design. Numbers in this file are filled in after the ev
+        al runs.
+      4
+      5 ## Goal
+      6
+      7 Send only the 2–3 most relevant KB entries to the LLM instead of
+        the whole KB, without losing answer quality.
+      8
+     … +56 lines (ctrl+o to expand)
+
+● Write(docs\EVALUATION_STRATEGY.md)
+  ⎿  Wrote 65 lines to docs\EVALUATION_STRATEGY.md
+       1 # Evaluation strategy
+       2
+       3 How we prove the optimized Brew Buddy is cheaper **and** not wor
+         se than the baseline.
+       4
+       5 ## Test set
+       6
+       7 `eval/questions.txt` — 15 questions, including the categories th
+         e brief requires:
+       8
+     … +57 lines (ctrl+o to expand)
+
+● Write(docs\AI_GUARDRAILS.md)
+  ⎿  Wrote 31 lines to docs\AI_GUARDRAILS.md
+       1 # AI guardrails
+       2
+       3 Rules that keep Brew Buddy (and the "Polish with AI" button) saf
+         e and on-topic.
+       4
+       5 ## Brew Buddy
+       6
+       7 | Risk | Guardrail | Where |
+       8 |---|---|---|
+       9 | Medical advice | Medical keyword detection → kb-003 forced int
+     … +23 lines (~2 KB) (ctrl+o to expand)
+
+● Write(docs\SECURITY.md)
+  ⎿  Wrote 34 lines to docs\SECURITY.md
+       1 # Security
+       2
+       3 Scope: a local take-home project with synthetic data. These are
+         the controls in place and what would
+       4 change before a real deployment.
+       5
+       6 ## Secrets
+       7
+       8 - All secrets (Gemini key, MySQL password, Django `SECRET_KEY`)
+         live in `.env`, which is git-ignored.
+     … +26 lines (ctrl+o to expand)
+
+● Write(docs\DATA_PRIVACY.md)
+  ⎿  Wrote 32 lines to docs\DATA_PRIVACY.md
+       1 # Data privacy
+       2
+       3 ## Data in this project
+       4
+       5 All orders, tickets, names and phone numbers are **synthetic** (
+         generated by `generate_data`), except the
+       6 4 sample orders and 2 tickets given in the brief (also fictional
+         ).
+       7
+       8 | Field | Personal data? | Where stored |
+     … +24 lines (ctrl+o to expand)
+
+● Write(docs\API_DOCUMENTATION.md)
+  ⎿  Wrote 77 lines to docs\API_DOCUMENTATION.md
+       1 # API documentation — Support tool
+       2
+       3 > Status: planned endpoints. Live, auto-generated docs (OpenAPI
+         / Swagger via drf-spectacular) are at
+       4 > `/api/docs/` once the server is running. This file is the huma
+         n summary.
+       5
+       6 Base path: `/api/v1/` · Auth: Django session login · Format: JSO
+         N
+       7
+     … +70 lines (ctrl+o to expand)
+
+● Last, a README skeleton and the ai-logs/ folder.
+
+● Write(README.md)
+  ⎿  Wrote 42 lines to README.md
+       1 # Daily Brew — Brew Buddy + "Where is my order?" tool
+       2
+       3 Take-home assignment: **Part B** (make the Brew Buddy assistant
+         cheaper without making it worse) and
+       4 **Part C** (internal support tool for "Where is my order?" ticke
+         ts).
+       5
+       6 > 🚧 Work in progress. Sections marked _TBD_ are filled in as th
+         e project is built.
+       7
+     … +35 lines (ctrl+o to expand)
+
+● Write(ai-logs\README.md)
+  ⎿  Wrote 4 lines to ai-logs\README.md
+      1 # AI session logs
+      2
+      3 Raw exported transcripts from Claude Code sessions (`/export`), o
+        ne file per session, named
+      4 `YYYY-MM-DD_<topic>.md`. Checked for secrets (API keys, passwords
+        ) before committing.
+
+● I've set up the project's foundation: CLAUDE.md, the 7 docs/ files, the config
+  and setup files, and a README skeleton. No application code exists yet, and
+  nothing has been run beyond checking your Python, MySQL and git versions.
+
+  Files created:
+  - CLAUDE.md: the AI's project rules, including the stack, folder layout,
+    privacy rules, the order-status timeline and what not to do.
+  - .env.example: Gemini key, MySQL settings, Django settings and AS_OF_DATE.
+    Copy it to .env and add your keys whenever you're ready.
+  - pyproject.toml: the dependency list. Installing it with pip install -e .
+    makes the shared code importable from both parts without import-path tricks.
+  - config/models.yaml: the only place model names and prices live.
+  - .gitignore: keeps .env, .chroma/ and the virtual environment out of git.
+  - README.md: a skeleton with placeholder sections to fill in as we build.
+  - ai-logs/README.md: how the session logs will be named.
+  - docs/: ARCHITECTURE (docs/ARCHITECTURE.md), RAG_DESIGN (docs/RAG_DESIGN.md),
+    EVALUATION_STRATEGY (docs/EVALUATION_STRATEGY.md), AI_GUARDRAILS
+    (docs/AI_GUARDRAILS.md), SECURITY (docs/SECURITY.md), DATA_PRIVACY
+    (docs/DATA_PRIVACY.md) and API_DOCUMENTATION (docs/API_DOCUMENTATION.md).
+
+  Defaults I chose while writing these, which you can change:
+  - Django layout: the settings package is called core, with two apps, orders
+    and tickets. I avoided the name config because it clashes with the root
+    config/ folder.
+  - Login required: support pages and the API need a login, so the "Polish with
+    AI" button can't be used by outsiders to spend your API credit.
+  - "Returned" means returned to sender: the order was shipped but never
+    delivered. That matches the sample ticket "I never got my coffee."
+  - Privacy design for "Polish with AI": only the template with placeholders
+    like {customer_name} is sent to Gemini, and the real values are filled in
+    locally. If the model drops a placeholder, the original template is used
+    instead.
+  - Fair comparison: the cache is cleared before the measured run, so the
+    optimized version isn't made to look free.
+
+  Model names and prices are not confirmed. I searched Google's pricing pages
+  and the results contradicted each other in places. The values in models.yaml
+  are marked TODO(verify). Once you add your key, I'll write a small script that
+  lists the models your key can actually use, and we'll confirm prices on the
+  official page. Large-model candidate Gemini 3.8 Flash is listed with
+  introductory pricing that ends on 2026-12-31, so if we run the evaluation
+  after that date, its listed price roughly doubles.
+
+  Next steps, in order:
+  1. Write the knowledge base: the 5 given entries plus about 15 of ours.
+  2. Write the 15 evaluation questions and the expected-answer file.
+  3. Add baseline.py and the shared Gemini client.
+  4. Build the Brew Buddy pipeline: rules, cache, hybrid retrieval with
+     ChromaDB, routing.
+  5. Run the measurements and build the comparison table.
+  6. Build the Django support tool on MySQL.
+
+  Two things for you:
+  - Run /export now and save this session into ai-logs/, because the planning
+    conversation is part of what they evaluate.
+  - I haven't initialised git. Tell me when you'd like me to run git init and
+    make the first commit.
+
+  Shall I start with step 1?
+
+  Sources:
+  - Gemini Developer API pricing (https://ai.google.dev/gemini-api/docs/pricing)
+  - Gemini 3.5 Flash-Lite
+    (https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite)
+  - What's new in Gemini 3.8 Flash
+    (https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.8)
