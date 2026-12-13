@@ -31,6 +31,7 @@ def call_llm(system, user):
     r = _client.generate(model=model_name("large"), system=system, user=user,
                          temperature=temperature())
     # output_tokens includes Gemini "thinking" tokens, because they are billed as output.
+    call_llm.served_model = r.served_model  # read by scripts/run_baseline.py (redirect check)
     return r.text, r.input_tokens, r.output_tokens
 
 def answer(question):

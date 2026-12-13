@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Flags{% endblock %}
+{% block content %}
+<h1>Flags</h1>
+<p class="lead">Things the team should look at first. "Today" is {{ as_of|date:"j M Y" }} (set by <code>AS_OF_DATE</code>).</p>
+
+<div class="stats">
+  <a class="stat red" href="#stuck"><b>{{ stuck|length }}</b><span>🚨 shipped &gt; 7 days ago, not delivered</span></a>
+  <a class="stat amber" href="#repeat"><b>{{ repeat|length }}</b><span>🔁 customers with &gt; 1 open ticket</span></a>
+</div>
+
+<h2 id="stuck">🚨 Shipped more than 7 days ago, still not delivered</h2>
+<p class="muted">Likely lost or delayed with the courier. Chase the courier before the customer chases us.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Order</th><th>Customer</th><th>Shipped</th><th>Courier / AWB</th><th>Pincode</th><th>Items</th></tr></thead>
+  <tbody>
+  {% for o in stuck %}
+    <tr class="stuck">
+      <td><a href="{% url 'search' %}?q={{ o.order_id }}"><strong>{{ o.order_id }}</strong></a></td>
+      <td>{{ o.customer.name }}<br><span class="muted">{{ o.customer.phone }}</span></td>
+      <td>{{ o.shipped_at|date:"j M" }}<br><span class="chip red">{{ o.shipped_at|timesince:as_of }} ago</span></td>
+      <td>{{ o.courier }}<br><span class="muted">{{ o.awb }}</span></td>
+      <td>{{ o.pincode }}</td>
+      <td class="wrap">{{ o.items }}</td>
+    </tr>
+  {% empty %}<tr><td colspan="6" class="empty">✅ No stuck shipments.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2 id="repeat">🔁 Customers with more than 1 open ticket</h2>
+<p class="muted">They are writing again because they haven't heard back. Reply to these first.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Customer</th><th>Open tickets</th><th>Ticket IDs</th></tr></thead>
+  <tbody>
+  {% for r in repeat %}
+    <tr>
+      <td><a href="{% url 'search' %}?q={{ r.customer.phone }}"><strong>{{ r.customer.name }}</strong></a><br>
+        <span class="muted">{{ r.customer.phone }}</span></td>
+      <td><span class="chip amber">{{ r.open_tickets }} open</span></td>
+      <td>{% for t in r.ticket_ids %}<a href="{% url 'tickets' %}#ticket-{{ t }}">{{ t }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+    </tr>
+  {% empty %}<tr><td colspan="3" class="empty">✅ No repeat customers.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

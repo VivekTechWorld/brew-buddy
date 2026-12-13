@@ -41,6 +41,26 @@ def test_bp_does_not_match_inside_words():
     assert not detect("What is the bpm of your ad music?").is_medical
 
 
+@pytest.mark.parametrize("q", [
+    "cold brew kitne din chalega fridge mein?",
+    "instant coffee ke ek cup mein kitna caffeine hota hai?",
+    "shipping charges kitne lagte hain?",
+    "bottle kholne ke baad kitne din tak pee sakte hain?",
+])
+def test_hinglish_detected(q):
+    assert detect(q).is_hinglish
+
+
+@pytest.mark.parametrize("q", [
+    "Can I heat up the cold brew?",
+    "Is cash on delivery available?",
+    "I'm diabetic, is the hazelnut cold brew okay for me?",
+    "How do I make cold brew at home?",
+])
+def test_english_not_hinglish(q):
+    assert not detect(q).is_hinglish
+
+
 def test_angry_detected():
     assert detect("Worst service ever!!").is_angry
     assert not detect("How do I make cold brew at home?").is_angry

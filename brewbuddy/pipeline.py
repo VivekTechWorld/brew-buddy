@@ -1,4 +1,4 @@
-"""Optimized Brew Buddy: rules -> cache -> hybrid retrieval -> routed LLM call.
+"""Optimized Brew Buddy: rules -> cache -> retrieval (vector by default) -> routed LLM call.
 
 Each answer returns a record with route, model, tokens, latency and cost, so the
 evaluation can explain *where* the savings come from.
@@ -14,7 +14,7 @@ from brewbuddy.cache import AnswerCache
 from brewbuddy.intents import detect
 from brewbuddy.kb import load_entries
 from brewbuddy.prompts import build_system_prompt
-from brewbuddy.retrieval.hybrid import HybridRetriever
+from brewbuddy.retrieval.retriever import Retriever
 from brewbuddy.retrieval.vector_store import ChromaVectorStore
 from brewbuddy.router import choose_model
 from common.config import load_yaml, model_name, temperature
@@ -27,7 +27,7 @@ MEDICAL_KB_ID = "kb-003"
 
 
 class BrewBuddy:
-    def __init__(self, llm: LLMClient, retriever: HybridRetriever,
+    def __init__(self, llm: LLMClient, retriever: Retriever,
                  count_embed_tokens: Callable[[str], int],
                  cache: AnswerCache | None = None) -> None:
         self._llm = llm
@@ -54,16 +54,18 @@ class BrewBuddy:
             except Exception:  # some embedding models don't support countTokens
                 return llm.count_tokens(model=model_name("small"), text=text)
 
-        retriever = HybridRetriever(
+        retriever = Retriever(
             load_entries(), ChromaVectorStore(get_settings().chroma_path), embed_query,
-            top_k=cfg["top_k"], candidates=cfg["candidates_per_retriever"], rrf_k=cfg["rrf_k"],
+            mode=cfg["mode"], top_k=cfg["top_k"], candidates=cfg["candidates_per_retriever"],
+            rrf_k=cfg["rrf_k"],
         )
         return cls(llm, retriever, count_embed_tokens, cache)
 
     def answer(self, question: str) -> dict[str, Any]:
         start = time.perf_counter()
         rec: dict[str, Any] = {
-            "question": question, "answer": "", "route": "", "model": None, "reason": "",
+            "question": question, "answer": "", "route": "", "model": None,
+            "served_model": None, "reason": "",
             "retrieved_ids": [], "best_similarity": None,
             "llm_input_tokens": 0, "embed_tokens": 0, "thinking_tokens": 0,
             "input_tokens": 0, "output_tokens": 0, "latency_s": 0.0, "cost_inr": 0.0,
@@ -85,7 +87,7 @@ class BrewBuddy:
 
         embedded = False
         try:
-            # 3. Hybrid retrieval (kb-003 always included for medical questions).
+            # 3. Retrieval (kb-003 always included for medical questions).
             force = (MEDICAL_KB_ID,) if intent.is_medical else ()
             result = self._retriever.retrieve(question, force_ids=force)
             embedded = True
@@ -101,11 +103,13 @@ class BrewBuddy:
 
             # 5. LLM call.
             resp = self._llm.generate(
-                model=model, system=build_system_prompt(result.entries), user=question,
+                model=model, system=build_system_prompt(result.entries, intent.is_hinglish),
+                user=question,
                 temperature=temperature(),
                 max_output_tokens=self._cfg["llm"]["max_output_tokens"][route.size],
             )
-            rec.update(model=model, reason=route.reason, llm_input_tokens=resp.input_tokens,
+            rec.update(model=model, served_model=resp.served_model, reason=route.reason,
+                       llm_input_tokens=resp.input_tokens,
                        output_tokens=resp.output_tokens, thinking_tokens=resp.thinking_tokens)
             if resp.text:
                 rec.update(route=f"llm:{route.size}", answer=resp.text)

@@ -1,0 +1,151 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876577397,2026-10-16T00:50:37,whatsapp,Got my order but one bottle was leaking.,open
+T504,9876512676,2026-10-18T03:36:48,phone,Why was my order returned?,replied
+T505,9876599943,2026-10-18T14:23:33,whatsapp,It says delivered but I didn't get anything.,replied
+T506,9876514621,2026-10-18T16:53:48,email,"I never got my coffee, refund please",closed
+T507,9876509880,2026-10-21T12:28:13,email,It says delivered but I didn't get anything.,replied
+T508,9876586163,2026-10-21T16:50:30,email,It says delivered but I didn't get anything.,replied
+T509,9876500282,2026-10-22T13:09:49,email,It says delivered but I didn't get anything.,closed
+T510,9876541347,2026-10-22T22:52:48,instagram,refund kab milega?,closed
+T511,9876512224,2026-10-25T05:26:17,whatsapp,It says delivered but I didn't get anything.,closed
+T512,9876566542,2026-10-27T03:36:27,phone,It says delivered but I didn't get anything.,replied
+T513,9876505695,2026-10-29T05:26:28,whatsapp,Got my order but one bottle was leaking.,closed
+T514,9876583810,2026-10-30T04:35:10,whatsapp,Got my order but one bottle was leaking.,closed
+T515,9876577397,2026-10-31T16:01:33,email,It says delivered but I didn't get anything.,open
+T516,9876509305,2026-11-01T01:41:05,email,Got my order but one bottle was leaking.,closed
+T517,9876584012,2026-11-02T01:01:27,instagram,Got my order but one bottle was leaking.,closed
+T518,9876582240,2026-11-03T05:57:21,instagram,It says delivered but I didn't get anything.,replied
+T519,9876532953,2026-11-05T10:56:10,whatsapp,Got my order but one bottle was leaking.,closed
+T520,9876529871,2026-11-05T11:07:37,email,Got my order but one bottle was leaking.,closed
+T521,9876503278,2026-11-05T14:07:23,email,Got my order but one bottle was leaking.,replied
+T522,9876534718,2026-11-06T17:00:33,phone,Why was my order returned?,replied
+T523,9876594466,2026-11-07T02:49:48,email,Got my order but one bottle was leaking.,closed
+T524,9876528080,2026-11-07T05:14:37,whatsapp,It says delivered but I didn't get anything.,replied
+T525,9876521579,2026-11-09T13:40:22,whatsapp,Got my order but one bottle was leaking.,replied
+T526,9876583810,2026-11-09T17:27:24,whatsapp,Got my order but one bottle was leaking.,closed
+T527,9876500074,2026-11-11T00:08:53,whatsapp,"I never got my coffee, refund please",open
+T528,9876574341,2026-11-11T02:06:36,whatsapp,Why was my order returned?,replied
+T529,9876570010,2026-11-11T04:15:21,instagram,Got my order but one bottle was leaking.,closed
+T530,9876560637,2026-11-12T05:41:35,instagram,It says delivered but I didn't get anything.,open
+T531,9876507592,2026-11-13T05:58:36,whatsapp,Got my order but one bottle was leaking.,replied
+T532,9876500851,2026-11-13T06:25:07,whatsapp,It says delivered but I didn't get anything.,closed
+T533,9876528221,2026-11-13T11:41:55,whatsapp,refund kab milega?,closed
+T534,9876531571,2026-11-14T07:41:03,whatsapp,It says delivered but I didn't get anything.,open
+T535,9876583810,2026-11-18T03:51:52,whatsapp,It says delivered but I didn't get anything.,replied
+T536,9876510500,2026-11-19T09:07:11,email,It says delivered but I didn't get anything.,replied
+T537,9876511395,2026-11-19T09:22:45,instagram,It says delivered but I didn't get anything.,closed
+T538,9876508326,2026-11-19T22:35:38,email,Got my order but one bottle was leaking.,replied
+T539,9876570292,2026-11-20T11:15:28,whatsapp,Got my order but one bottle was leaking.,replied
+T540,9876503478,2026-11-20T15:15:45,email,Got my order but one bottle was leaking.,replied
+T541,9876586163,2026-11-21T02:43:53,whatsapp,It says delivered but I didn't get anything.,closed
+T542,9876506630,2026-11-22T00:25:05,email,Got my order but one bottle was leaking.,closed
+T543,9876510745,2026-11-22T04:12:57,whatsapp,Got my order but one bottle was leaking.,closed
+T544,9876541104,2026-11-22T13:10:59,email,It says delivered but I didn't get anything.,closed
+T545,9876511395,2026-11-23T18:56:22,email,It says delivered but I didn't get anything.,replied
+T546,9876500282,2026-11-24T01:17:05,whatsapp,Why was my order returned?,replied
+T547,9876597912,2026-11-24T11:32:52,email,"I never got my coffee, refund please",closed
+T548,9876528221,2026-11-24T15:44:49,email,Why was my order returned?,replied
+T549,9876514371,2026-11-25T17:39:15,email,mera order abhi tak nahi aaya,closed
+T550,9876503478,2026-11-26T03:16:23,whatsapp,It says delivered but I didn't get anything.,open
+T551,9876534671,2026-11-26T10:39:08,whatsapp,"I never got my coffee, refund please",replied
+T552,9876526365,2026-11-26T12:02:06,whatsapp,refund kab milega?,replied
+T553,9876534973,2026-11-26T18:58:42,instagram,order kab aayega?,closed
+T554,9876504117,2026-11-26T22:56:18,phone,mera order abhi tak nahi aaya,closed
+T555,9876587684,2026-11-26T23:34:29,email,It says delivered but I didn't get anything.,closed
+T556,9876551173,2026-11-27T05:43:52,whatsapp,Got my order but one bottle was leaking.,replied
+T557,9876538890,2026-11-27T05:59:00,instagram,Tracking hasn't updated for days.,open
+T558,9876507989,2026-11-27T07:36:12,whatsapp,mera order abhi tak nahi aaya,open
+T559,9876588501,2026-11-27T09:39:26,whatsapp,mera order abhi tak nahi aaya,closed
+T560,9876512363,2026-11-27T17:29:34,email,Got my order but one bottle was leaking.,closed
+T561,9876550019,2026-11-27T19:57:26,whatsapp,"I never got my coffee, refund please",open
+T562,9876509880,2026-11-27T23:13:15,whatsapp,where is my order??,open
+T563,9876563788,2026-11-27T23:29:06,whatsapp,where is my order??,replied
+T564,9876503905,2026-11-28T01:29:10,whatsapp,It's been more than a week and it's still not delivered!,replied
+T565,9876585649,2026-11-28T01:49:01,whatsapp,order kab aayega?,open
+T566,9876572132,2026-11-28T01:49:19,email,It's been more than a week and it's still not delivered!,open
+T567,9876521798,2026-11-28T03:36:50,whatsapp,Tracking hasn't updated for days.,open
+T568,9876572132,2026-11-28T06:16:06,email,Hello?? Still waiting for a reply.,open
+T569,9876532098,2026-11-28T06:27:08,whatsapp,mera order abhi tak nahi aaya,open
+T570,9876544587,2026-11-28T11:08:57,whatsapp,order kab aayega?,open
+T571,9876500851,2026-11-28T17:13:09,whatsapp,order kab aayega?,open
+T572,9876509880,2026-11-28T18:58:38,email,Any update??,open
+T573,9876506572,2026-11-28T19:02:14,whatsapp,order kab aayega?,replied
+T574,9876547576,2026-11-28T19:54:43,whatsapp,It's been more than a week and it's still not delivered!,open
+T575,9876500942,2026-11-28T20:24:41,whatsapp,where is my order??,open
+T576,9876544587,2026-11-28T20:41:31,email,It's been more than a week and it's still not delivered!,closed
+T577,9876500942,2026-11-29T03:48:17,instagram,koi update?,open
+T578,9876585649,2026-11-29T04:15:25,email,Tracking hasn't updated for days.,closed
+T579,9876514371,2026-11-29T05:14:53,instagram,mera order abhi tak nahi aaya,open
+T580,9876589593,2026-11-29T08:09:12,whatsapp,mera order abhi tak nahi aaya,open
+T581,9876500851,2026-11-29T08:50:01,email,Got my order but one bottle was leaking.,closed
+T582,9876514371,2026-11-29T09:50:20,email,where is my order??,replied
+T583,9876512156,2026-11-29T11:51:47,email,order kab aayega?,replied
+T584,9876527460,2026-11-29T12:46:04,whatsapp,where is my order??,open
+T585,9876500851,2026-11-29T13:34:14,email,It's been more than a week and it's still not delivered!,open
+T586,9876508907,2026-11-29T18:16:56,whatsapp,Got my order but one bottle was leaking.,open
+T587,9876588501,2026-11-29T19:06:43,whatsapp,mera order abhi tak nahi aaya,open
+T588,9876530161,2026-11-29T19:23:11,whatsapp,It says delivered but I didn't get anything.,open
+T589,9876530982,2026-11-29T19:25:08,whatsapp,It says delivered but I didn't get anything.,open
+T590,9876503478,2026-11-29T20:09:52,whatsapp,It's been more than a week and it's still not delivered!,replied
+T591,9876524050,2026-11-29T20:35:20,whatsapp,where is my order??,open
+T592,9876547052,2026-11-29T21:04:17,whatsapp,order kab aayega?,open
+T593,9876524931,2026-11-29T22:04:04,email,mera order abhi tak nahi aaya,replied
+T594,9876538890,2026-11-29T22:56:24,instagram,order kab aayega?,open
+T595,9876525112,2026-11-29T23:42:12,whatsapp,Got my order but one bottle was leaking.,open
+T596,9876500074,2026-11-29T23:46:44,whatsapp,mera order abhi tak nahi aaya,open
+T597,9876560637,2026-11-30T05:23:15,whatsapp,It's been more than a week and it's still not delivered!,open
+T598,9876530982,2026-11-30T05:38:24,instagram,koi update?,open
+T599,9876500425,2026-11-30T06:36:28,instagram,mera order abhi tak nahi aaya,closed
+T600,9876572357,2026-11-30T07:00:16,whatsapp,Tracking hasn't updated for days.,open
+T601,9876507685,2026-11-30T07:30:35,instagram,where is my order??,replied
+T602,9876521798,2026-11-30T09:10:29,instagram,It's been more than a week and it's still not delivered!,replied
+T603,9876506175,2026-11-30T11:07:39,whatsapp,Tracking hasn't updated for days.,open
+T604,9876515014,2026-11-30T11:23:49,email,order kab aayega?,open
+T605,9876547052,2026-11-30T11:55:46,whatsapp,Any update??,open
+T606,9876547052,2026-11-30T15:12:09,whatsapp,It's been more than a week and it's still not delivered!,closed
+T607,9876509305,2026-11-30T15:43:52,whatsapp,where is my order??,open
+T608,9876514371,2026-11-30T16:25:56,whatsapp,where is my order??,replied
+T609,9876524931,2026-11-30T18:32:34,whatsapp,Tracking hasn't updated for days.,open
+T610,9876509071,2026-11-30T18:49:55,whatsapp,order kab aayega?,open
+T611,9876516483,2026-11-30T20:00:15,whatsapp,It's been more than a week and it's still not delivered!,replied
+T612,9876508675,2026-11-30T20:03:12,phone,Why was my order returned?,open
+T613,9876500074,2026-11-30T20:47:55,email,where is my order??,open
+T614,9876531195,2026-11-30T21:20:15,email,where is my order??,open
+T615,9876509287,2026-11-30T22:00:14,whatsapp,Tracking hasn't updated for days.,open
+T616,9876560637,2026-11-30T22:38:58,whatsapp,Any update??,open
+T617,9876500425,2026-11-30T23:48:38,whatsapp,Tracking hasn't updated for days.,open
+T618,9876507989,2026-11-30T23:53:44,email,Got my order but one bottle was leaking.,open
+T619,9876509305,2026-12-01T01:10:36,phone,When will my order ship?,open
+T620,9876572357,2026-12-01T01:15:15,instagram,It's been more than a week and it's still not delivered!,open
+T621,9876500942,2026-12-01T02:07:59,email,mera order abhi tak nahi aaya,replied
+T622,9876509305,2026-12-01T04:54:24,email,Any update??,open
+T623,9876503905,2026-12-01T05:00:33,whatsapp,When will my order ship?,open
+T624,9876512224,2026-12-01T05:02:34,whatsapp,"I ordered 2 days ago, any update?",open
+T625,9876555296,2026-12-01T09:03:04,whatsapp,It's been more than a week and it's still not delivered!,open
+T626,9876518289,2026-12-01T09:20:47,email,where is my order??,open
+T627,9876512156,2026-12-01T10:49:40,whatsapp,Tracking hasn't updated for days.,replied
+T628,9876555392,2026-12-01T11:00:42,whatsapp,order kab ship hoga?,open
+T629,9876515014,2026-12-01T12:50:24,whatsapp,mera order abhi tak nahi aaya,open
+T630,9876553354,2026-12-01T13:13:44,phone,It's been more than a week and it's still not delivered!,open
+T631,9876508907,2026-12-01T13:56:10,email,Tracking hasn't updated for days.,open
+T632,9876511395,2026-12-01T14:00:56,instagram,When will my order ship?,replied
+T633,9876506572,2026-12-01T14:29:44,phone,order kab aayega?,open
+T634,9876563699,2026-12-01T14:48:14,instagram,When will my order ship?,closed
+T635,9876507989,2026-12-01T15:42:47,whatsapp,mera order abhi tak nahi aaya,open
+T636,9876515014,2026-12-01T16:01:44,email,Any update??,open
+T637,9876552565,2026-12-01T16:53:05,email,where is my order??,open
+T638,9876591924,2026-12-01T18:07:45,whatsapp,where is my order??,open
+T639,9876508675,2026-12-01T18:52:35,whatsapp,where is my order??,open
+T640,9876563624,2026-12-01T19:21:46,instagram,order kab ship hoga?,open
+T641,9876503278,2026-12-01T19:25:16,whatsapp,When will my order ship?,replied
+T642,9876503905,2026-12-01T20:37:01,email,"I ordered 2 days ago, any update?",closed
+T643,9876552565,2026-12-01T21:10:38,whatsapp,Tracking hasn't updated for days.,open
+T644,9876507100,2026-12-01T21:41:23,whatsapp,where is my order??,open
+T645,9876516483,2026-12-01T21:49:10,whatsapp,where is my order??,replied
+T646,9876507100,2026-12-01T21:49:52,phone,When will my order ship?,open
+T647,9876500942,2026-12-01T23:00:27,whatsapp,Why was my order returned?,open
+T648,9876591924,2026-12-01T23:13:08,whatsapp,"I ordered 2 days ago, any update?",open
+T649,9876553354,2026-12-01T23:59:59,whatsapp,Any update??,open
+T650,9876591924,2026-12-01T23:59:59,whatsapp,koi update?,open

@@ -3,7 +3,7 @@
 from brewbuddy.cache import AnswerCache
 from brewbuddy.kb import load_entries
 from brewbuddy.pipeline import BrewBuddy
-from brewbuddy.retrieval.hybrid import RetrievalResult
+from brewbuddy.retrieval.retriever import RetrievalResult
 from brewbuddy.router import choose_model
 from brewbuddy.intents import Intent
 from common.config import model_name
@@ -12,9 +12,10 @@ from common.llm.base import LLMResponse
 
 class FakeLLM:
     def __init__(self, text="ok", fail=False):
-        self.calls, self.text, self.fail = [], text, fail
+        self.calls, self.text, self.fail, self.systems = [], text, fail, []
     def generate(self, *, model, system, user, temperature=None, max_output_tokens=None):
         self.calls.append(model)
+        self.systems.append(system)
         if self.fail:
             raise RuntimeError("API down")
         return LLMResponse(text=self.text, model=model, input_tokens=100, output_tokens=20)
@@ -72,6 +73,25 @@ def test_second_identical_question_hits_cache(tmp_path):
     bot.answer("How do I make cold brew?")
     r = bot.answer("how do i make cold brew")
     assert r["route"] == "cache" and len(llm.calls) == 1
+
+
+def test_records_which_model_actually_answered():
+    class RedirectingLLM(FakeLLM):
+        def generate(self, **kw):
+            r = super().generate(**kw)
+            return LLMResponse(text=r.text, model=r.model, input_tokens=1, output_tokens=1,
+                               served_model="some-newer-model")
+    bot, _ = make(llm=RedirectingLLM())
+    r = bot.answer("How long does cold brew last?")
+    assert r["model"] == model_name("small") and r["served_model"] == "some-newer-model"
+
+
+def test_reply_language_is_set_explicitly():
+    bot, llm = make()
+    bot.answer("Can I heat up the cold brew?")
+    bot.answer("cold brew kitne din chalega fridge mein?")
+    assert "Reply in English only" in llm.systems[0]
+    assert "Reply in simple Hinglish" in llm.systems[1]
 
 
 def test_router_long_question():

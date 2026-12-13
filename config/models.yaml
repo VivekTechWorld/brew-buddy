@@ -1,8 +1,11 @@
 # Model names and prices. The ONLY place these live — code reads from here.
-# Prices are USD per 1M tokens (Gemini standard tier, paid pricing).
-# TODO(verify): confirm model names with `python scripts/check_models.py` and prices at
-# https://ai.google.dev/gemini-api/docs/pricing on the day the eval runs. Record that date below.
-prices_verified_on: null
+# Prices are USD per 1M tokens (Gemini paid standard tier list prices). The eval may run on the
+# free tier, but cost is always ESTIMATED with these list prices (that's what "Est. cost" means).
+# Sources (checked 2026-12-13): https://ai.google.dev/gemini-api/docs/pricing ,
+# https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite ,
+# https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.6
+# Output prices include "thinking" tokens.
+prices_verified_on: 2026-12-13
 
 usd_to_inr: 88.0   # TODO(verify) exchange rate on the eval day
 
@@ -11,14 +14,19 @@ temperature: 0.2
 
 models:
   small:
-    name: gemini-3.1-flash-lite     # TODO(verify)
-    input_per_m: 0.25
-    output_per_m: 1.50
+    name: gemini-3.5-flash-lite
+    input_per_m: 0.30
+    output_per_m: 2.50
   large:
-    name: gemini-3.8-flash          # TODO(verify) — note: intro pricing ends 2026-12-31
+    # 2026-12-13: gemini-3.6-flash returned 503 "high demand" on every try; gemini-2.5-flash/pro
+    # return 404 for new users; gemini-3.7-flash is silently REDIRECTED to gemini-3.8-flash
+    # (its quota error names 3.8). So we name 3.8 directly. Intro price until 2026-12-31
+    # ($1.50 in / $7.50 out from 2027). Free tier: 20 requests/day.
+    # Source: https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.8
+    name: gemini-3.8-flash
     input_per_m: 0.75
     output_per_m: 3.75
   embedding:
-    name: gemini-embedding-001      # TODO(verify)
+    name: gemini-embedding-001
     input_per_m: 0.15
     output_per_m: 0.0

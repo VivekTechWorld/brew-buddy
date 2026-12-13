@@ -14,6 +14,9 @@ class LLMResponse:
     # Billed output = visible answer tokens + hidden "thinking" tokens (Gemini bills both as output).
     output_tokens: int
     thinking_tokens: int = 0
+    # The model that ACTUALLY answered. Providers can silently redirect deprecated models
+    # (e.g. gemini-3.7-flash -> gemini-3.8-flash), which changes price and quota.
+    served_model: str = ""
 
 
 class LLMClient(Protocol):

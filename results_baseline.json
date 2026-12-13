@@ -1,0 +1,10 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "To make cold brew at home:\n\n1. Mix 1 part coarse-ground coffee with 8 parts cold water.\n2. Steep the mixture in the fridge for 12–16 hours.\n3. Strain and enjoy!",
+    "input_tokens": 1542,
+    "output_tokens": 265,
+    "latency_s": 66.71,
+    "model": "gemini-3.7-flash"
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "question": "What coffee to water ratio should I use for a French press with your beans?",
+    "answer": "For a French press with Daily Brew beans, use a 1:15 coffee-to-water ratio, such as 20 g of coffee to 300 ml of water. Just use a coarse grind, steep for 4 minutes at 90–95°C, and press slowly!",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-007",
+      "kb-006",
+      "kb-002"
+    ],
+    "best_similarity": 0.782,
+    "llm_input_tokens": 369,
+    "embed_tokens": 17,
+    "thinking_tokens": 0,
+    "input_tokens": 386,
+    "output_tokens": 65,
+    "latency_s": 6.76,
+    "cost_inr": 0.024265999999999996
+  },
+  {
+    "question": "Can I heat up the cold brew?",
+    "answer": "Yes, you can drink Daily Brew bottled cold brew warm by heating it gently in a pan without boiling. Just remember not to heat it in the bottle!",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-008",
+      "kb-002",
+      "kb-001"
+    ],
+    "best_similarity": 0.761,
+    "llm_input_tokens": 308,
+    "embed_tokens": 9,
+    "thinking_tokens": 0,
+    "input_tokens": 317,
+    "output_tokens": 31,
+    "latency_s": 1.72,
+    "cost_inr": 0.015069999999999998
+  },
+  {
+    "question": "Is cash on delivery available?",
+    "answer": "Yes, cash on delivery is available for orders up to ₹2,000 with a ₹30 COD fee. We also accept UPI, debit and credit cards, and net banking!",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-018",
+      "kb-015",
+      "kb-004"
+    ],
+    "best_similarity": 0.719,
+    "llm_input_tokens": 272,
+    "embed_tokens": 7,
+    "thinking_tokens": 0,
+    "input_tokens": 279,
+    "output_tokens": 39,
+    "latency_s": 2.53,
+    "cost_inr": 0.015853199999999998
+  },
+  {
+    "question": "shipping charges kitne lagte hain?",
+    "answer": "₹499 se zyada ke orders par shipping bilkul free hai! Agar order ₹499 se kam ka ho, toh ₹49 shipping charge lagta hai.",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-015",
+      "kb-004",
+      "kb-018"
+    ],
+    "best_similarity": 0.775,
+    "llm_input_tokens": 281,
+    "embed_tokens": 9,
+    "thinking_tokens": 0,
+    "input_tokens": 290,
+    "output_tokens": 37,
+    "latency_s": 3.4,
+    "cost_inr": 0.015677200000000002
+  },
+  {
+    "question": "Can I cancel my order before it ships?",
+    "answer": "Yes, you can cancel your order free of charge before it ships by contacting the support team. Would you like me to connect you with them?",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-017",
+      "kb-016",
+      "kb-004"
+    ],
+    "best_similarity": 0.778,
+    "llm_input_tokens": 321,
+    "embed_tokens": 10,
+    "thinking_tokens": 0,
+    "input_tokens": 331,
+    "output_tokens": 29,
+    "latency_s": 2.56,
+    "cost_inr": 0.0149864
+  },
+  {
+    "question": "Do you sell decaf coffee?",
+    "answer": "Daily Brew does not sell decaf products at the moment. Let me know if you have any other questions about our coffee!",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-011",
+      "kb-005",
+      "kb-003"
+    ],
+    "best_similarity": 0.691,
+    "llm_input_tokens": 313,
+    "embed_tokens": 8,
+    "thinking_tokens": 0,
+    "input_tokens": 321,
+    "output_tokens": 25,
+    "latency_s": 4.49,
+    "cost_inr": 0.013868799999999999
+  },
+  {
+    "question": "My instant coffee has become lumpy, what did I do wrong?",
+    "answer": "Moisture probably got into your jar, which makes the instant coffee clump. To prevent this, always keep the jar tightly closed in a cool, dry place and use a dry spoon.",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-010",
+      "kb-006",
+      "kb-002"
+    ],
+    "best_similarity": 0.707,
+    "llm_input_tokens": 335,
+    "embed_tokens": 15,
+    "thinking_tokens": 0,
+    "input_tokens": 350,
+    "output_tokens": 37,
+    "latency_s": 1.63,
+    "cost_inr": 0.017182
+  },
+  {
+    "question": "Is the classic cold brew vegan?",
+    "answer": "Yes, our Classic Cold Brew is vegan and dairy-free! It contains only filtered water and 100% Arabica coffee, with no added sugar and no preservatives.",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-013",
+      "kb-002",
+      "kb-011"
+    ],
+    "best_similarity": 0.796,
+    "llm_input_tokens": 334,
+    "embed_tokens": 8,
+    "thinking_tokens": 0,
+    "input_tokens": 342,
+    "output_tokens": 36,
+    "latency_s": 4.58,
+    "cost_inr": 0.0168432
+  },
+  {
+    "question": "bottle kholne ke baad kitne din tak pee sakte hain?",
+    "answer": "Bottle kholne ke baad aapko Daily Brew cold brew 7 din ke andar khatam karni hogi. Yaad rakhein ki ise fridge mein hi rakhna hai!",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-009",
+      "kb-001",
+      "kb-008"
+    ],
+    "best_similarity": 0.713,
+    "llm_input_tokens": 348,
+    "embed_tokens": 17,
+    "thinking_tokens": 0,
+    "input_tokens": 365,
+    "output_tokens": 35,
+    "latency_s": 1.74,
+    "cost_inr": 0.017111599999999998
+  },
+  {
+    "question": "One of the bottles arrived broken, what should I do?",
+    "answer": "Please report the damaged product within 48 hours of delivery along with a photo. We will then send you a free replacement or a full refund to your original payment method within 5–7 business days.",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-016",
+      "kb-009",
+      "kb-008"
+    ],
+    "best_similarity": 0.7,
+    "llm_input_tokens": 357,
+    "embed_tokens": 13,
+    "thinking_tokens": 0,
+    "input_tokens": 370,
+    "output_tokens": 42,
+    "latency_s": 1.64,
+    "cost_inr": 0.018836400000000003
+  },
+  {
+    "question": "Where are your coffee beans from?",
+    "answer": "Our Daily Brew Arabica beans come from Chikmagalur, Karnataka! They are a delicious medium roast available as whole beans or ground to suit your brewing method.",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-020",
+      "kb-007",
+      "kb-001"
+    ],
+    "best_similarity": 0.701,
+    "llm_input_tokens": 338,
+    "embed_tokens": 8,
+    "thinking_tokens": 0,
+    "input_tokens": 346,
+    "output_tokens": 32,
+    "latency_s": 1.41,
+    "cost_inr": 0.016068799999999998
+  },
+  {
+    "question": "How does the subscription work, can I pause it?",
+    "answer": "With our Subscribe & Save, you can get any cold brew pack delivered every 2 or 4 weeks at 10% off. Yes, you can easily pause, skip, or cancel your subscription anytime straight from your account page!",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-019",
+      "kb-017",
+      "kb-014"
+    ],
+    "best_similarity": 0.696,
+    "llm_input_tokens": 314,
+    "embed_tokens": 12,
+    "thinking_tokens": 0,
+    "input_tokens": 326,
+    "output_tokens": 48,
+    "latency_s": 1.73,
+    "cost_inr": 0.019007999999999997
+  }
+]

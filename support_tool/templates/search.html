@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block head %}
+<style>
+  .search-box { display:flex; gap:10px; flex-wrap:wrap; }
+  .search-box input { flex:1; min-width:220px; font-size:16px; padding:13px 15px; }
+  .examples { margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .examples a { text-decoration:none; }
+  .customer { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .avatar { width:46px; height:46px; border-radius:50%; background:var(--crema); color:#fff;
+            display:grid; place-items:center; font-weight:700; font-size:18px; }
+  .customer .grow { flex:1; min-width:180px; }
+</style>
+{% endblock %}
+{% block content %}
+<h1>Find a customer's orders</h1>
+<p class="lead">Type a phone number, order ID or AWB. You'll see every order from that customer, newest first.</p>
+
+<form class="card" method="get">
+  <div class="search-box">
+    <input type="text" name="q" value="{{ query }}" autofocus aria-label="Phone, order ID or AWB"
+           placeholder="e.g. 9876500011 · DB10231 · DL883201">
+    <button class="btn-brand" type="submit">🔍 Search</button>
+  </div>
+  <div class="examples muted">Try:
+    <a class="chip" href="?q=9876500011">9876500011</a>
+    <a class="chip" href="?q=DB10234">DB10234</a>
+    <a class="chip" href="?q=BD772110">BD772110</a>
+  </div>
+</form>
+
+{% if error %}<div class="alert error">⚠️ {{ error }}</div>{% endif %}
+
+{% if result %}
+<div class="card customer">
+  <div class="avatar">{{ result.customer.name|slice:":1" }}</div>
+  <div class="grow">
+    <strong style="font-size:17px">{{ result.customer.name }}</strong>
+    <div class="muted">📱 {{ result.customer.phone }} · matched by {{ result.match_type }}</div>
+  </div>
+  <span class="chip">{{ result.orders|length }} order{{ result.orders|length|pluralize }}</span>
+  {% if result.stuck_ids %}<span class="chip red">🚨 {{ result.stuck_ids|length }} stuck</span>{% endif %}
+</div>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Order</th><th>Status</th><th>Ordered</th><th>Shipped</th><th>Delivered</th>
+             <th>Courier / AWB</th><th>Items</th><th>Total</th></tr></thead>
+  <tbody>
+  {% for o in result.orders %}
+    <tr class="{% if o.order_id in result.stuck_ids %}stuck{% endif %}">
+      <td><strong>{{ o.order_id }}</strong></td>
+      <td><span class="chip s-{{ o.status }}">{{ o.get_status_display }}</span>
+        {% if o.order_id in result.stuck_ids %}<br><span class="chip red" style="margin-top:4px">🚨 stuck &gt; 7 days</span>{% endif %}</td>
+      <td>{{ o.created_at|date:"j M, H:i" }}</td>
+      <td>{{ o.shipped_at|date:"j M"|default:"—" }}</td>
+      <td>{{ o.delivered_at|date:"j M"|default:"—" }}</td>
+      <td>{{ o.courier|default:"—" }}{% if o.awb %}<br><span class="muted">{{ o.awb }}</span>{% endif %}</td>
+      <td class="wrap">{{ o.items }}</td>
+      <td><strong>₹{{ o.total }}</strong></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

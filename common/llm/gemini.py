@@ -69,6 +69,7 @@ class GeminiClient:
             input_tokens=(usage.prompt_token_count or 0) if usage else 0,
             output_tokens=visible + thinking,
             thinking_tokens=thinking,
+            served_model=getattr(resp, "model_version", None) or model,
         )
 
     def embed(self, *, model: str, texts: list[str], task_type: str) -> list[list[float]]:

@@ -8,12 +8,15 @@ from functools import lru_cache
 
 from common.config import load_yaml
 
+HINGLISH_MIN_WORDS = 2
+
 
 @dataclass(frozen=True)
 class Intent:
     is_order_status: bool
     is_medical: bool
     is_angry: bool
+    is_hinglish: bool = False
 
 
 @lru_cache(maxsize=1)
@@ -22,8 +25,18 @@ def _patterns() -> dict[str, list[re.Pattern]]:
     return {name: [re.compile(p, re.IGNORECASE) for p in pats] for name, pats in raw.items()}
 
 
+@lru_cache(maxsize=1)
+def _hinglish_words() -> frozenset[str]:
+    return frozenset(load_yaml("routing.yaml")["hinglish_words"])
+
+
 def _matches(kind: str, text: str) -> bool:
     return any(p.search(text) for p in _patterns()[kind])
+
+
+def is_hinglish(text: str) -> bool:
+    words = re.findall(r"[a-z]+", text.lower())
+    return sum(w in _hinglish_words() for w in words) >= HINGLISH_MIN_WORDS
 
 
 def detect(question: str) -> Intent:
@@ -31,4 +44,5 @@ def detect(question: str) -> Intent:
         is_order_status=_matches("order_status", question),
         is_medical=_matches("medical", question),
         is_angry=_matches("angry", question),
+        is_hinglish=is_hinglish(question),
     )

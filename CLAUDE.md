@@ -21,9 +21,9 @@ Part A is **not** in scope. Do not build it.
 | Language | Python 3.12 |
 | LLM | Google Gemini via `google-genai` SDK. Small model for simple questions, large model for hard ones |
 | Embeddings | Gemini embedding model |
-| Retrieval | **Hybrid**: BM25 (`rank_bm25`) + vector search, merged with Reciprocal Rank Fusion |
+| Retrieval | **Vector search** (default, `retrieval.mode: vector`). Hybrid BM25+vector (RRF) kept as a mode for comparison — it measured worse (hit@3 9/12 vs 12/12) |
 | Vector store | **ChromaDB** (persistent, local folder `.chroma/`) — behind a `VectorStore` interface |
-| Web app | **Django** + Django REST Framework + Django Admin + drf-spectacular (API docs) |
+| Web app | **Django 5.2 LTS** (NOT 6.x: needs MySQL 8.4+, we run 8.0) + DRF + Django Admin + drf-spectacular |
 | Database | **MySQL 8** (local install, **no Docker**, **no SQLite**) via `mysqlclient` |
 | Tests | pytest (+ pytest-django) |
 | Lint/format | ruff |
@@ -35,11 +35,12 @@ baseline.py          Starter code from the brief. Only call_llm() is filled in. 
 kb/                  Knowledge base, one YAML file per entry (id, topic, text). ONLY entry files here —
                      baseline.py pastes every file in kb/ into the prompt.
 eval/                questions.txt (15 Qs), expected.md (what a good answer contains), scores
-config/              YAML config: models.yaml (model names + prices), routing.yaml, locales/
+config/              YAML config: models.yaml (model names + prices), routing.yaml (rules, thresholds, fixed replies)
 common/              Shared code used by both parts: settings, LLM client, pricing, PII masking
-brewbuddy/           Part B package: intents, retrieval (bm25, vector, hybrid), router, cache, pipeline
+brewbuddy/           Part B package: intents, retrieval (retriever, vector_store, bm25), router, prompts, cache, pipeline
 scripts/             CLI entry points: build_index, run_optimized, compare, judge, check_models
-support_tool/        Part C Django project (manage.py, core/ settings, orders/ and tickets/ apps)
+support_tool/        Part C Django project (manage.py, core/ settings, orders/ and tickets/ apps,
+                     assistant/ = web chat page over the Part B pipeline)
 tests/               pytest tests
 docs/                Architecture, API, security, guardrails, RAG, evaluation, privacy docs
 ai-logs/             Exported AI session transcripts (raw)
@@ -61,6 +62,7 @@ python scripts/compare.py            # -> prints the README results table
 
 # Part C
 cd support_tool
+python create_db.py                  # creates MYSQL_DATABASE if missing
 python manage.py migrate
 python manage.py generate_data       # grows orders.csv to ~1000 rows (seeded, reproducible)
 python manage.py load_data           # CSV -> MySQL
@@ -92,6 +94,10 @@ python manage.py runserver
 11. Do not add new dependencies without stating why. Do not add Docker, SQLite, or a frontend
     framework (React etc.) — the UI is Django templates + vanilla JS.
 12. Keep docs in `docs/` in sync when the design changes. Do not write filler.
+13. Eval discipline: `eval/holdout_*` is never used to tune rules, thresholds or prompts. Record the
+    model that actually answered (`served_model`) — Gemini silently redirects deprecated models.
+14. The free tier allows ~20 requests/day for Flash models: run evals with the resumable scripts
+    (`scripts/run_baseline.py`, `scripts/run_optimized.py`), never with ad-hoc loops.
 
 ## What NOT to do
 
