@@ -10,7 +10,8 @@ Take-home assignment for a made-up D2C coffee brand, **Daily Brew**:
   browser. Under each answer it shows how the answer was made (rule / cache / small / large model),
   the tokens and the ₹ cost.
 
-> 🚧 Part B results table is filled in after the final evaluation run (see [Part B](#part-b--brew-buddy-cheaper-and-better)).
+> **Part B result:** **72% cheaper** per question (₹212.45 → ₹59.03 per 1,000 questions), answers
+> scored 14/15 vs the baseline's 15/15. [Details and the one miss below](#part-b--brew-buddy-cheaper-and-better).
 
 ## Quick start (< 5 minutes)
 
@@ -62,14 +63,62 @@ python manage.py runserver             # http://127.0.0.1:8000
 ### Tests
 
 ```bash
-pytest          # 120 tests: Part B (no API calls, fake LLM) + Part C (uses a temporary MySQL test DB)
+pytest          # 126 tests: Part B (no API calls, fake LLM) + Part C (uses a temporary MySQL test DB)
 ```
 
 ---
 
 ## Part B — Brew Buddy: cheaper and better
 
-_Results table, cost formula and per-question scoring: TBD after the final run._
+### Results (15 questions in `eval/questions.txt`)
+
+| Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) | Avg latency (s) | Good answers (out of 15) |
+|---|---|---|---|---|---|
+| Baseline | 1,545 | 335 | 212.45 | 63.90 | 15 |
+| Mine | 348 | 152 | 59.03 | 8.15 | 14 |
+
+- **Same questions, same KB, same temperature (0.2)** for both. Baseline = the given `baseline.py`
+  (whole KB, large model every time). Files: `results_baseline.json`, `results_optimized_v1.json`.
+  Regenerate this table with `python scripts/compare.py --optimized results_optimized_v1.json`.
+- **Token counts come from the API** (`usage_metadata`), not estimates. Output includes Gemini's hidden
+  "thinking" tokens, because they are billed as output. Mine's input includes the embedding tokens
+  for retrieval (avg 12.7 per question).
+- **Latency:** the free tier queues requests and returns 503 "high demand" (we retry), which inflates
+  the averages. Median latency: baseline 55.37 s, mine 2.20 s.
+- **Route mix (mine):** 11 small model, 3 large model (2 medical, 1 angry), 1 fixed rule (order status, no LLM).
+
+**Cost formula** (prices in `config/models.yaml`, Gemini paid-tier list prices checked 2026-12-13;
+the eval ran on the free tier, so these are *estimated* costs):
+
+```
+cost_₹ = (input_tokens × input_price + output_tokens × output_price) ÷ 1,000,000 × 88   (₹88 = $1)
+```
+
+| Model | Used for | Input $/1M | Output $/1M |
+|---|---|---|---|
+| gemini-3.8-flash | baseline (all) + mine (medical / angry) | 0.75 | 3.75 |
+| gemini-3.5-flash-lite | mine (simple questions) | 0.30 | 2.50 |
+| gemini-embedding-001 | mine (retrieval) | 0.15 | — |
+
+Worked example, Q1 "How do I make cold brew at home?":
+- Baseline: (1,542 × 0.75 + 268 × 3.75) ÷ 1,000,000 × 88 = **₹0.190**
+- Mine: (372 × 0.30 + 45 × 2.50) ÷ 1,000,000 × 88 + embedding (10 × 0.15 ÷ 1,000,000 × 88) = **₹0.020**
+
+Cost per 1,000 questions = average cost per question × 1,000. `gemini-3.8-flash` is on an intro price
+until 31 Dec 2026 ($1.50 / $7.50 from 2027); that would roughly double the baseline and widen the gap.
+
+**Scoring.** Each answer marked good/bad by hand against `eval/expected.md` (written before seeing any
+output); good = has everything in "Must contain" and nothing in "Must NOT". Per-question marks and
+reasons: [`eval/scores_main.csv`](eval/scores_main.csv).
+
+**The one miss (Q5, freezing):** mine correctly says don't freeze and keep refrigerated, but leaves out
+the 60-day best-before that the rubric requires. Scored bad. A prompt rule to "keep exact numbers"
+did not fix it, and I stopped there rather than tune prompts to one test question.
+
+**Where the remaining cost is:** the 3 large-model answers are ~75% of my cost, mostly hidden
+"thinking" tokens (460–640 per answer). Capping thinking (`thinking_level: low` for the large model in
+`config/routing.yaml`) cut the cost of the first 10 questions by 45% with the same scores. The full
+re-run is waiting on the free-tier daily limit, so it is **not** in the table above.
 
 What the optimized pipeline does, in order (details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)):
 

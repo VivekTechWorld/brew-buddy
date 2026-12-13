@@ -6,6 +6,7 @@ Everything else is computed from the result JSON files. Prints markdown you can 
 Usage:
   python scripts/compare.py
   python scripts/compare.py --set holdout
+  python scripts/compare.py --optimized results_optimized_v1.json
 """
 
 import argparse
@@ -17,6 +18,7 @@ from statistics import mean, median
 from _resume import EVAL_DIR, EVAL_SETS, load_questions, results_path
 from common.config import model_name, models_config
 from common.pricing import cost_inr
+from common.settings import ROOT_DIR
 
 
 def load(path) -> list[dict]:
@@ -55,11 +57,14 @@ def row(name: str, rs: list[dict], costs: list[float], good: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--set", default="main", choices=EVAL_SETS)
+    parser.add_argument("--optimized", default=None,
+                        help="optimized results file to use (default: results_optimized[_set].json)")
     args = parser.parse_args()
 
     n = len(load_questions(args.set))
     base = load(results_path("baseline", args.set))
-    opt = load(results_path("optimized", args.set))
+    opt = load(ROOT_DIR / args.optimized if args.optimized
+               else results_path("optimized", args.set))
     scores = load_scores(args.set)
 
     print(f"## Results ({args.set} set, {n} questions)\n")
