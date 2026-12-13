@@ -1,0 +1,54 @@
+# Rules for the optimized Brew Buddy pipeline. Tune here, not in code.
+
+retrieval:
+  top_k: 3                    # KB entries sent to the LLM
+  candidates_per_retriever: 5 # how many each of BM25 / vector returns before fusion
+  rrf_k: 60                   # Reciprocal Rank Fusion constant (standard value)
+
+router:
+  # Best vector similarity below this = weak match (maybe off-topic / not in KB) -> large model.
+  # TODO(tune): check real similarity values after the first run.
+  min_vector_similarity: 0.55
+  long_question_words: 40     # longer questions are usually multi-part -> large model
+
+llm:
+  # Generous caps: Gemini "thinking" tokens count toward this limit.
+  max_output_tokens:
+    small: 1024
+    large: 2048
+
+# Regexes, matched case-insensitively. Word boundaries (\b) avoid matching inside other words.
+intents:
+  order_status:
+    - '\bDB\d{4,}\b'                                   # an order ID
+    - "\\bwhere('?s| is) my (order|parcel|package|delivery)"
+    - "\\border (status|tracking)\\b"
+    - "\\btrack(ing)? (my )?(order|parcel|package)"
+    - "\\b(order|parcel|package|delivery|coffee) (has ?n'?t|has not|did ?n'?t|did not|not|never|still not) (yet )?(arrive|arrived|come|came|reach|reached|been delivered|delivered|received)"
+    - "\\b(have ?n'?t|have not|not yet|never) (got|received|receive)\\b.*\\b(order|parcel|package|delivery)"
+    - "\\b(kab|kab tak) (aayega|aaega|ayega|milega)"
+    - "\\b(order|parcel).{0,20}\\b(kahan|kaha|nahi aaya|nahi mila)"
+  medical:
+    - '\bpregnan'
+    - '\bbreast ?feed'
+    - '\bheart\b'
+    - '\b(bp|blood pressure|hypertension)\b'
+    - '\bmedic(ine|ation|al)\b'
+    - '\b(doctor|diabet\w*|anxiety|insomnia|ulcer|acidity|gastritis)\b'
+    - '\b(garbh|dawai|dawa|bimari)\b'
+  angry:
+    - '\b(worst|disgusting|ridiculous|terrible|pathetic|horrible|useless|fraud|scam|cheat(ed)?)\b'
+    - '\bnever (ordering|order|buying|buy)\b'
+    - '\b(bakwas|bekaar|ghatiya)\b'
+    - '!{2,}'
+
+replies:
+  # Fixed reply for order-status questions: no LLM call (follows kb-004).
+  order_status: >-
+    Sorry for the wait! Orders usually ship in 1–2 business days and arrive within 3–7 business days
+    depending on your pin code. Please share your order number (it starts with "DB") and I'll connect
+    you to our support team, who can check the exact status for you.
+  # Used if the LLM call fails, so the customer never gets an error or an empty reply.
+  fallback: >-
+    Sorry, I'm having trouble answering right now. Let me connect you to our support team, who will
+    help you shortly.

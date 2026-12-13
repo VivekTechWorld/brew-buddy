@@ -19,8 +19,17 @@ T = TypeVar("T")
 RETRYABLE_CODES = {429, 500, 503}  # rate limit / temporary server errors
 
 
+class QuotaExhaustedError(RuntimeError):
+    """A daily quota is used up. Retrying within seconds can't help, so we stop at once."""
+
+
+def _is_daily_quota(e: errors.APIError) -> bool:
+    # Gemini puts the quota id (e.g. "GenerateRequestsPerDayPerProjectPerModel-FreeTier") in the body.
+    return e.code == 429 and "PerDay" in str(e)
+
+
 class GeminiClient:
-    def __init__(self, api_key: str | None = None, max_retries: int = 2) -> None:
+    def __init__(self, api_key: str | None = None, max_retries: int = 4) -> None:
         key = api_key or get_settings().gemini_api_key
         if not key:
             raise RuntimeError(
@@ -62,14 +71,38 @@ class GeminiClient:
             thinking_tokens=thinking,
         )
 
+    def embed(self, *, model: str, texts: list[str], task_type: str) -> list[list[float]]:
+        """task_type: 'RETRIEVAL_DOCUMENT' for KB entries, 'RETRIEVAL_QUERY' for questions."""
+        resp = self._with_retry(
+            lambda: self._client.models.embed_content(
+                model=model,
+                contents=texts,
+                config=types.EmbedContentConfig(task_type=task_type),
+            )
+        )
+        return [list(e.values) for e in resp.embeddings]
+
+    def count_tokens(self, *, model: str, text: str) -> int:
+        """Free API call. Used for embedding cost, because embed responses carry no token usage."""
+        return self._with_retry(
+            lambda: self._client.models.count_tokens(model=model, contents=text)
+        ).total_tokens or 0
+
     def _with_retry(self, call: Callable[[], T]) -> T:
         for attempt in range(self._max_retries + 1):
             try:
                 return call()
             except errors.APIError as e:
+                if _is_daily_quota(e):
+                    raise QuotaExhaustedError(
+                        "Gemini DAILY quota used up for this model (free tier). Wait for the reset, "
+                        "switch the model in config/models.yaml, or enable billing. "
+                        f"Details: {e.message}"
+                    ) from e
                 if e.code not in RETRYABLE_CODES or attempt == self._max_retries:
                     raise
                 wait = 2 ** (attempt + 1)
-                log.warning("Gemini error %s, retrying in %ss", e.code, wait)
+                log.warning("Gemini error %s (attempt %s/%s), retrying in %ss",
+                            e.code, attempt + 1, self._max_retries + 1, wait)
                 time.sleep(wait)
         raise AssertionError("unreachable")
