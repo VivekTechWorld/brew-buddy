@@ -111,5 +111,4 @@ TicketReply (id, ticket FK, suggested_text, final_text, used_ai, created_at)  �
 | KB 20 → 10k+ entries | Chroma already scales to this; beyond: pgvector / managed vector DB. BM25 → Elasticsearch/OpenSearch |
 | Many questions/day | Cache query embeddings + answers in Redis; batch eval jobs |
 | New LLM provider | Add one class implementing `LLMClient` in `common/llm/` |
-| New country (Dubai) | Described in the README bonus paragraph (not built) |
 | 1 lakh+ orders | Existing B-tree indexes keep lookups O(log n); add read replica / pagination later |

@@ -157,18 +157,6 @@ read replica for search traffic.
 
 ---
 
-## Bonus — Dubai launch
-
-Add a **market** layer instead of copying the project. One file per country, `config/markets/in.yaml` and
-`config/markets/ae.yaml`, holds what differs: currency (₹ / AED), delivery times, shipping and COD rules,
-languages (`en` / `en, ar`), support hours and the "stuck shipment" threshold. KB entries that are the
-same everywhere (brewing, caffeine, medical) stay as they are; entries that differ (prices, delivery,
-offers) get a `market:` field, and retrieval filters on it (ChromaDB supports metadata filters), so an
-Indian customer never sees AED prices. The system prompt takes the reply-language rule from the market
-(Arabic detection works like our Hinglish rule), and the eval gets an `eval/questions_ae.txt` set
-scored the same way. In the support tool, `orders` and `tickets` get a `market` column and the reply
-templates get an Arabic version. Model names and prices stay in `config/models.yaml`, shared by both.
-
 ## What I'd do with another week
 
 1. **Bigger, harder eval.** 15 + 15 questions are enough to spot big problems, not small ones. I'd go to
