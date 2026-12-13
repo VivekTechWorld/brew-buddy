@@ -9,6 +9,7 @@ from functools import lru_cache
 from common.config import load_yaml
 
 HINGLISH_MIN_WORDS = 2
+ORDER_ID_RE = re.compile(r"\bDB\d{4,}\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -46,3 +47,9 @@ def detect(question: str) -> Intent:
         is_angry=_matches("angry", question),
         is_hinglish=is_hinglish(question),
     )
+
+
+def extract_order_id(question: str) -> str | None:
+    """'status of db10233?' -> 'DB10233'. None if the question has no order ID."""
+    match = ORDER_ID_RE.search(question)
+    return match.group(0).upper() if match else None

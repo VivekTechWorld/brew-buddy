@@ -19,6 +19,12 @@ llm:
   max_output_tokens:
     small: 1024
     large: 2048
+  # Hidden "thinking" is billed as output. On the main set it was 460-640 tokens per large-model
+  # answer (~75% of total cost) for medical/angry questions whose answer is already in the KB.
+  # null = model default. Valid: minimal, low, medium, high.
+  thinking_level:
+    small: null
+    large: low
 
 # Regexes, matched case-insensitively. Word boundaries (\b) avoid matching inside other words.
 intents:
@@ -58,6 +64,12 @@ replies:
     Sorry for the wait! Orders usually ship in 1–2 business days and arrive within 3–7 business days
     depending on your pin code. Please share your order number (it starts with "DB") and I'll connect
     you to our support team, who can check the exact status for you.
+  # Same rule, when the customer already gave an order ID: don't ask for it again.
+  # Brew Buddy still does NOT look the order up (kb-004): it hands the ID over to support.
+  order_status_with_id: >-
+    Thanks for sharing your order number {order_id}! I've passed it to our support team, who can
+    check its exact status and will get back to you shortly. For reference, orders usually ship in
+    1–2 business days and arrive within 3–7 business days depending on your pin code.
   # Used if the LLM call fails, so the customer never gets an error or an empty reply.
   fallback: >-
     Sorry, I'm having trouble answering right now. Let me connect you to our support team, who will

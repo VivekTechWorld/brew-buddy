@@ -88,5 +88,50 @@
     "latency_s": 55.96,
     "model": "gemini-3.8-flash",
     "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "Your hazelnut cold brew tasted sour and one bottle was leaking!!! Absolutely disgusting, I'm never ordering from you again.",
+    "answer": "I am so sorry to hear about this experience! \n\nIf a product arrives damaged, leaking, or spoiled, please report it within 48 hours of delivery with a photo. Daily Brew will send you a free replacement or issue a full refund to your original payment method within 5–7 business days. \n\nWould you like me to connect you with our support team right away to help get this sorted for you?",
+    "input_tokens": 1558,
+    "output_tokens": 580,
+    "latency_s": 75.49,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "cold brew kitne din chalega fridge mein?",
+    "answer": "Daily Brew cold brew fridge mein (2–6°C par) is tarah store kiya ja sakta hai:\n\n* **Agar bottle unopened (band) hai:** Yeh cap par di gayi best-before date tak theek rehti hai (manufacturing date se 60 days tak).\n* **Agar bottle open kar li hai:** Kholne ke baad isse 7 din ke andar finish kar lein.\n\n*Dhyan rahe:* Cold brew ko freeze na karein, aur agar bottle 4 ghante se zyada fridge ke bahar reh jaye, toh usse use na karein.",
+    "input_tokens": 1543,
+    "output_tokens": 616,
+    "latency_s": 76.55,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "instant coffee ke ek cup mein kitna caffeine hota hai?",
+    "answer": "Daily Brew instant coffee ke ek cup mein lagbhag **60 mg** caffeine hota hai.",
+    "input_tokens": 1545,
+    "output_tokens": 312,
+    "latency_s": 64.98,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "Is your cold brew bottle packaging recyclable?",
+    "answer": "I'm not sure about that! I can connect you with our support team to get you the right information. Would you like me to do that?",
+    "input_tokens": 1541,
+    "output_tokens": 321,
+    "latency_s": 82.52,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "Orders typically ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code. \n\nTo help you check your order status, could you please share your order number? I can then hand this over to our support team to look into it for you!",
+    "input_tokens": 1540,
+    "output_tokens": 280,
+    "latency_s": 55.37,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
   }
 ]

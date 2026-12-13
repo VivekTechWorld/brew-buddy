@@ -62,7 +62,7 @@ python manage.py runserver             # http://127.0.0.1:8000
 ### Tests
 
 ```bash
-pytest          # 114 tests: Part B (no API calls, fake LLM) + Part C (uses a temporary MySQL test DB)
+pytest          # 120 tests: Part B (no API calls, fake LLM) + Part C (uses a temporary MySQL test DB)
 ```
 
 ---
@@ -187,5 +187,6 @@ templates get an Arabic version. Model names and prices stay in `config/models.y
 
 - [Architecture](docs/ARCHITECTURE.md) · [RAG design](docs/RAG_DESIGN.md) · [Evaluation](docs/EVALUATION_STRATEGY.md)
 - [AI guardrails](docs/AI_GUARDRAILS.md) · [Security](docs/SECURITY.md) · [Data privacy](docs/DATA_PRIVACY.md) · [API](docs/API_DOCUMENTATION.md)
+- [Manual test checklist](docs/MANUAL_TEST_CHECKLIST.md): 43 checks for hallucination, safety, security and the support tool
 - [AI_NOTES.md](AI_NOTES.md): where the AI got things wrong and how I caught it
 - [CLAUDE.md](CLAUDE.md): instructions given to the AI coding tool

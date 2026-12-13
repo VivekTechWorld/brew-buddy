@@ -68,11 +68,16 @@ class GeminiClient:
         user: str,
         temperature: float | None = None,
         max_output_tokens: int | None = None,
+        thinking_level: str | None = None,
     ) -> LLMResponse:
+        """thinking_level: None = model default, else e.g. "low" (Gemini 3.x). Thinking tokens
+        are billed as output, so capping them is a direct cost lever."""
         config = types.GenerateContentConfig(
             system_instruction=system,
             temperature=temperature,
             max_output_tokens=max_output_tokens,
+            thinking_config=(types.ThinkingConfig(thinking_level=thinking_level.upper())
+                             if thinking_level else None),
         )
         resp = self._with_retry(
             lambda: self._client.models.generate_content(model=model, contents=user, config=config)

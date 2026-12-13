@@ -28,4 +28,5 @@ class LLMClient(Protocol):
         user: str,
         temperature: float | None = None,
         max_output_tokens: int | None = None,
+        thinking_level: str | None = None,
     ) -> LLMResponse: ...

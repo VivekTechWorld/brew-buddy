@@ -57,3 +57,26 @@ def test_nav_shows_live_counts(client, data):
     html = client.get("/flags/").content.decode()
     assert '<span class="count">4</span>' in html          # open tickets
     assert '<span class="count red">2</span>' in html      # 1 stuck order + 1 repeat customer
+
+
+def test_pages_say_who_they_are_for(client, data):
+    assert "Internal tool, support team only" in client.get("/tickets/").content.decode()
+    chat = client.get("/chat/").content.decode()
+    assert "Customer view" in chat and "Internal tool" not in chat
+
+
+def test_unexpected_api_error_is_json_not_html(client, data, monkeypatch):
+    from tickets import services
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("db down")
+
+    monkeypatch.setattr(services, "send_reply", boom)
+    r = client.post("/api/v1/tickets/T501/reply", {"final_text": "hi"}, format="json")
+    assert r.status_code == 500 and r["Content-Type"] == "application/json"
+    assert "RuntimeError" in r.json()["detail"]
+
+
+def test_tickets_page_reads_json_safely(client, data):
+    html = client.get("/tickets/").content.decode()
+    assert "async function readJson" in html and "await res.json()" not in html.split("function readJson")[1]

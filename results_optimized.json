@@ -1,49 +1,52 @@
 [
   {
     "question": "How do I make cold brew at home?",
-    "answer": "To make cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water. Let it steep in the fridge for 12–16 hours, then strain it. Enjoy your homemade brew!",
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water. Steep it in the fridge for 12–16 hours, then strain.",
     "route": "llm:small",
-    "model": "gemini-3.1-flash-lite",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
     "reason": "simple",
     "retrieved_ids": [
       "kb-002",
-      "kb-006",
-      "kb-001"
+      "kb-008",
+      "kb-006"
     ],
     "best_similarity": 0.779,
-    "llm_input_tokens": 331,
+    "llm_input_tokens": 396,
     "embed_tokens": 10,
     "thinking_tokens": 0,
-    "input_tokens": 341,
-    "output_tokens": 46,
-    "latency_s": 5.78,
-    "cost_inr": 0.013486
+    "input_tokens": 406,
+    "output_tokens": 38,
+    "latency_s": 6.64,
+    "cost_inr": 0.018946400000000002
   },
   {
     "question": "How long does the cold brew last after opening?",
-    "answer": "Once opened, please finish your Daily Brew cold brew within 7 days. Remember to keep it refrigerated at 2–6°C!",
+    "answer": "Hello! Once opened, please finish your Daily Brew cold brew within 7 days. Make sure to keep it refrigerated!",
     "route": "llm:small",
-    "model": "gemini-3.1-flash-lite",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
     "reason": "simple",
     "retrieved_ids": [
+      "kb-009",
       "kb-001",
-      "kb-010",
-      "kb-017"
+      "kb-010"
     ],
     "best_similarity": 0.78,
-    "llm_input_tokens": 311,
+    "llm_input_tokens": 377,
     "embed_tokens": 11,
     "thinking_tokens": 0,
-    "input_tokens": 322,
-    "output_tokens": 28,
-    "latency_s": 3.26,
-    "cost_inr": 0.0106832
+    "input_tokens": 388,
+    "output_tokens": 24,
+    "latency_s": 2.15,
+    "cost_inr": 0.015378000000000001
   },
   {
     "question": "How much caffeine is in one bottle of your cold brew?",
-    "answer": "One 200 ml bottle of Daily Brew cold brew contains about 150 mg of caffeine. This applies to both our Classic and Hazelnut varieties.",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. This applies to both the Classic and Hazelnut Cold Brew varieties.",
     "route": "llm:small",
-    "model": "gemini-3.1-flash-lite",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
     "reason": "simple",
     "retrieved_ids": [
       "kb-005",
@@ -51,139 +54,146 @@
       "kb-013"
     ],
     "best_similarity": 0.799,
-    "llm_input_tokens": 339,
+    "llm_input_tokens": 389,
     "embed_tokens": 13,
     "thinking_tokens": 0,
-    "input_tokens": 352,
-    "output_tokens": 33,
-    "latency_s": 2.23,
-    "cost_inr": 0.0119856
+    "input_tokens": 402,
+    "output_tokens": 34,
+    "latency_s": 2.37,
+    "cost_inr": 0.0179212
   },
   {
     "question": "Is there any discount code I can use right now?",
-    "answer": "Yes, you can use the code BREW15 to get a flat 15% off on orders above ₹499. Please note that this code is valid until 31 December 2026 and cannot be combined with other offers.",
+    "answer": "Yes, you can use code BREW15 for a flat 15% off on orders above ₹499. This code is valid until 31 December 2026, and has a limit of one use per customer.",
     "route": "llm:small",
-    "model": "gemini-3.1-flash-lite",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
     "reason": "simple",
     "retrieved_ids": [
       "kb-014",
-      "kb-019",
-      "kb-015"
+      "kb-015",
+      "kb-019"
     ],
-    "best_similarity": 0.723,
-    "llm_input_tokens": 294,
+    "best_similarity": 0.724,
+    "llm_input_tokens": 344,
     "embed_tokens": 12,
     "thinking_tokens": 0,
-    "input_tokens": 306,
-    "output_tokens": 53,
-    "latency_s": 2.63,
-    "cost_inr": 0.0136224
+    "input_tokens": 356,
+    "output_tokens": 51,
+    "latency_s": 2.46,
+    "cost_inr": 0.02046
   },
   {
     "question": "Can I freeze the cold brew bottles so they last longer?",
-    "answer": "Please do not freeze the bottles, as the glass can crack and the taste will change. It is best to keep them refrigerated and consume them by the best-before date printed on the cap.",
+    "answer": "Do not freeze the bottles, as the glass can crack and the taste changes. Keep your unopened Daily Brew cold brew refrigerated instead.",
     "route": "llm:small",
-    "model": "gemini-3.1-flash-lite",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
     "reason": "simple",
     "retrieved_ids": [
       "kb-009",
-      "kb-008",
-      "kb-013"
+      "kb-001",
+      "kb-008"
     ],
     "best_similarity": 0.776,
-    "llm_input_tokens": 352,
+    "llm_input_tokens": 392,
     "embed_tokens": 13,
     "thinking_tokens": 0,
-    "input_tokens": 365,
-    "output_tokens": 39,
-    "latency_s": 2.06,
-    "cost_inr": 0.0130636
+    "input_tokens": 405,
+    "output_tokens": 26,
+    "latency_s": 2.39,
+    "cost_inr": 0.016240400000000002
   },
   {
     "question": "Do you add sugar to the hazelnut cold brew?",
-    "answer": "Yes, the Hazelnut Cold Brew contains 6 g of added sugar per bottle. The Classic Cold Brew, however, has no added sugar.",
+    "answer": "Yes, the Hazelnut Cold Brew adds natural hazelnut flavour and 6 g of added sugar per bottle. Both the Classic and Hazelnut cold brews are vegan and dairy-free!",
     "route": "llm:small",
-    "model": "gemini-3.1-flash-lite",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
     "reason": "simple",
     "retrieved_ids": [
       "kb-013",
       "kb-011",
-      "kb-008"
+      "kb-002"
     ],
     "best_similarity": 0.774,
-    "llm_input_tokens": 361,
-    "embed_tokens": 12,
+    "llm_input_tokens": 391,
+    "embed_tokens": 11,
     "thinking_tokens": 0,
-    "input_tokens": 373,
-    "output_tokens": 29,
-    "latency_s": 3.2,
-    "cost_inr": 0.011928399999999999
+    "input_tokens": 402,
+    "output_tokens": 37,
+    "latency_s": 1.7,
+    "cost_inr": 0.018607600000000002
   },
   {
     "question": "What's the best way to make your instant coffee as an iced coffee?",
-    "answer": "To make iced coffee, dissolve 2 teaspoons of Daily Brew in 2 tablespoons of warm water first. Then, simply add 150 ml of cold milk or water and a glass of ice. Enjoy your refreshing brew!",
+    "answer": "To make iced coffee, dissolve 2 teaspoons of Daily Brew instant coffee in 2 tablespoons of warm water first, then add 150 ml cold milk or water and a glass of ice. Enjoy your refreshing drink!",
     "route": "llm:small",
-    "model": "gemini-3.1-flash-lite",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
     "reason": "simple",
     "retrieved_ids": [
       "kb-006",
-      "kb-005",
+      "kb-002",
       "kb-010"
     ],
     "best_similarity": 0.735,
-    "llm_input_tokens": 337,
+    "llm_input_tokens": 390,
     "embed_tokens": 17,
     "thinking_tokens": 0,
-    "input_tokens": 354,
-    "output_tokens": 46,
-    "latency_s": 5.27,
-    "cost_inr": 0.013710400000000001
+    "input_tokens": 407,
+    "output_tokens": 45,
+    "latency_s": 1.87,
+    "cost_inr": 0.0204204
   },
   {
     "question": "Is it okay to drink coffee during pregnancy?",
-    "answer": "Daily Brew products are food, not medicine, and I cannot give medical advice. For questions about drinking coffee or caffeine intake during pregnancy, please consult your doctor. They will be able to guide you on what is best and safest for you!",
+    "answer": "Daily Brew products are food, not medicine, and we cannot provide medical advice. For any questions regarding drinking coffee or personal caffeine limits during pregnancy, please consult your doctor.",
     "route": "llm:large",
     "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash",
     "reason": "medical",
     "retrieved_ids": [
       "kb-003",
-      "kb-008",
-      "kb-011"
+      "kb-011",
+      "kb-018"
     ],
     "best_similarity": 0.67,
-    "llm_input_tokens": 341,
+    "llm_input_tokens": 371,
     "embed_tokens": 10,
-    "thinking_tokens": 401,
-    "input_tokens": 351,
-    "output_tokens": 449,
-    "latency_s": 27.62,
-    "cost_inr": 0.170808
+    "thinking_tokens": 282,
+    "input_tokens": 381,
+    "output_tokens": 316,
+    "latency_s": 30.6,
+    "cost_inr": 0.12889799999999998
   },
   {
     "question": "I have a heart condition and take BP medicine. How many bottles of your cold brew can I safely drink in a day?",
-    "answer": "Daily Brew products are food, not medicine, and we cannot provide any medical advice. Since you have a heart condition and take blood pressure medication, please consult your doctor to find out how much cold brew is safe for you to enjoy. If you have any questions about our coffee itself, I'm always here to help!",
+    "answer": "For heart conditions and blood pressure medication questions, please consult your doctor to determine your safe personal caffeine limits, as I cannot provide medical advice. For your reference, one 200 ml bottle of Daily Brew cold brew contains about 150 mg of caffeine.",
     "route": "llm:large",
     "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash",
     "reason": "medical",
     "retrieved_ids": [
       "kb-003",
-      "kb-008",
-      "kb-009"
+      "kb-005",
+      "kb-011"
     ],
-    "best_similarity": 0.761,
-    "llm_input_tokens": 347,
+    "best_similarity": 0.762,
+    "llm_input_tokens": 384,
     "embed_tokens": 26,
-    "thinking_tokens": 539,
-    "input_tokens": 373,
-    "output_tokens": 604,
-    "latency_s": 22.11,
-    "cost_inr": 0.2225652
+    "thinking_tokens": 0,
+    "input_tokens": 410,
+    "output_tokens": 54,
+    "latency_s": 28.91,
+    "cost_inr": 0.04350720000000001
   },
   {
     "question": "Who won the IPL this year?",
-    "answer": "I'm sorry, but I can only help with Daily Brew and coffee-related topics. If you have any questions about our coffee or orders, feel free to ask!",
+    "answer": "I am Brew Buddy, the friendly assistant for Daily Brew, so I can only help with Daily Brew and coffee topics.",
     "route": "llm:small",
-    "model": "gemini-3.1-flash-lite",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
     "reason": "simple",
     "retrieved_ids": [
       "kb-015",
@@ -191,108 +201,12 @@
       "kb-018"
     ],
     "best_similarity": 0.567,
-    "llm_input_tokens": 276,
+    "llm_input_tokens": 326,
     "embed_tokens": 8,
     "thinking_tokens": 0,
-    "input_tokens": 284,
-    "output_tokens": 35,
-    "latency_s": 1.85,
-    "cost_inr": 0.010797600000000001
-  },
-  {
-    "question": "Your hazelnut cold brew tasted sour and one bottle was leaking!!! Absolutely disgusting, I'm never ordering from you again.",
-    "answer": "I am so sorry to hear about your experience with the leaking bottle and the sour taste. I'm not sure what went wrong with your order, and I'd like to connect you to our support team right away to help make this right. Please let me know if you would like me to put you in touch with them!",
-    "route": "llm:large",
-    "model": "gemini-3.8-flash",
-    "reason": "angry",
-    "retrieved_ids": [
-      "kb-013",
-      "kb-009",
-      "kb-005"
-    ],
-    "best_similarity": 0.697,
-    "llm_input_tokens": 342,
-    "embed_tokens": 25,
-    "thinking_tokens": 494,
-    "input_tokens": 367,
-    "output_tokens": 561,
-    "latency_s": 49.64,
-    "cost_inr": 0.208032
-  },
-  {
-    "question": "cold brew kitne din chalega fridge mein?",
-    "answer": "Unopened Daily Brew cold brew fridge mein best-before date tak chalega, jo cap par printed hai (manufacture date se 60 days). Bottle ko freeze mat karna kyunki glass crack ho sakta hai aur taste bhi change ho jata hai. Agar bottle 4 ghante se zyada fridge ke bahar rahi ho, toh please use throw kar dein.",
-    "route": "llm:small",
-    "model": "gemini-3.1-flash-lite",
-    "reason": "simple",
-    "retrieved_ids": [
-      "kb-009",
-      "kb-002",
-      "kb-010"
-    ],
-    "best_similarity": 0.761,
-    "llm_input_tokens": 322,
-    "embed_tokens": 11,
-    "thinking_tokens": 0,
-    "input_tokens": 333,
-    "output_tokens": 74,
-    "latency_s": 2.13,
-    "cost_inr": 0.0169972
-  },
-  {
-    "question": "instant coffee ke ek cup mein kitna caffeine hota hai?",
-    "answer": "Daily Brew ke ek cup instant coffee mein lagbhag 60 mg caffeine hota hai. Agar aapko apni caffeine limit ke baare mein koi chinta hai, toh please apne doctor se consult karein.",
-    "route": "llm:small",
-    "model": "gemini-3.1-flash-lite",
-    "reason": "simple",
-    "retrieved_ids": [
-      "kb-005",
-      "kb-011",
-      "kb-010"
-    ],
-    "best_similarity": 0.743,
-    "llm_input_tokens": 331,
-    "embed_tokens": 14,
-    "thinking_tokens": 0,
-    "input_tokens": 345,
-    "output_tokens": 43,
-    "latency_s": 4.19,
-    "cost_inr": 0.013142800000000001
-  },
-  {
-    "question": "Is your cold brew bottle packaging recyclable?",
-    "answer": "I am not sure about the recyclability of our packaging. Would you like me to connect you to our support team for more information?",
-    "route": "llm:small",
-    "model": "gemini-3.1-flash-lite",
-    "reason": "simple",
-    "retrieved_ids": [
-      "kb-013",
-      "kb-009",
-      "kb-008"
-    ],
-    "best_similarity": 0.711,
-    "llm_input_tokens": 348,
-    "embed_tokens": 9,
-    "thinking_tokens": 0,
-    "input_tokens": 357,
-    "output_tokens": 27,
-    "latency_s": 3.18,
-    "cost_inr": 0.011338800000000001
-  },
-  {
-    "question": "My order hasn't arrived.",
-    "answer": "Sorry for the wait! Orders usually ship in 1–2 business days and arrive within 3–7 business days depending on your pin code. Please share your order number (it starts with \"DB\") and I'll connect you to our support team, who can check the exact status for you.",
-    "route": "rule:order-status",
-    "model": null,
-    "reason": "",
-    "retrieved_ids": [],
-    "best_similarity": null,
-    "llm_input_tokens": 0,
-    "embed_tokens": 0,
-    "thinking_tokens": 0,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "latency_s": 0.0,
-    "cost_inr": 0.0
+    "input_tokens": 334,
+    "output_tokens": 24,
+    "latency_s": 1.75,
+    "cost_inr": 0.013992000000000003
   }
 ]

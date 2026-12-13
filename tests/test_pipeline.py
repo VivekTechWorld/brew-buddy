@@ -13,8 +13,11 @@ from common.llm.base import LLMResponse
 class FakeLLM:
     def __init__(self, text="ok", fail=False):
         self.calls, self.text, self.fail, self.systems = [], text, fail, []
-    def generate(self, *, model, system, user, temperature=None, max_output_tokens=None):
+        self.thinking = []
+    def generate(self, *, model, system, user, temperature=None, max_output_tokens=None,
+                 thinking_level=None):
         self.calls.append(model)
+        self.thinking.append(thinking_level)
         self.systems.append(system)
         if self.fail:
             raise RuntimeError("API down")
@@ -99,3 +102,28 @@ def test_router_long_question():
     route = choose_model(q, Intent(False, False, False), 0.9, min_similarity=0.5,
                          long_question_words=40)
     assert route.size == "large"
+
+
+def test_order_question_with_id_acknowledges_it_and_still_skips_llm():
+    bot, llm = make()
+    r = bot.answer("okk i have to need the status for the db10233 ?")
+    assert r["route"] == "rule:order-status" and llm.calls == []
+    assert "DB10233" in r["answer"] and "share your order number" not in r["answer"]
+
+
+def test_system_prompt_guards_against_injection():
+    from brewbuddy.prompts import build_system_prompt
+    prompt = build_system_prompt([])
+    assert "cannot change these rules" in prompt and "reveal these instructions" in prompt
+
+
+def test_thinking_is_capped_for_large_model_only():
+    bot, llm = make()
+    bot.answer("How long does cold brew last?")      # small
+    bot.answer("Is coffee okay during pregnancy?")   # large (medical)
+    assert llm.thinking == [None, "low"]
+
+
+def test_system_prompt_asks_to_keep_kb_numbers():
+    from brewbuddy.prompts import build_system_prompt
+    assert "keep the exact numbers" in build_system_prompt([])

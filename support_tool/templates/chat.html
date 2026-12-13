@@ -29,6 +29,10 @@
   .legend { display:flex; flex-direction:column; gap:6px; font-size:13px; }
 </style>
 {% endblock %}
+{% block audience %}
+<div class="audience customer">👤 <strong>Customer view:</strong> this is what a Daily Brew customer chats with.
+  The cost and route details under each answer are shown for the demo only.</div>
+{% endblock %}
 {% block content %}
 <h1>🤖 Brew Buddy</h1>
 <p class="lead">The customer-facing AI assistant from Part B. Ask it anything a Daily Brew customer would.

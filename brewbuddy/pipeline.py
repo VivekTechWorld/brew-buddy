@@ -11,7 +11,7 @@ import time
 from typing import Any, Callable
 
 from brewbuddy.cache import AnswerCache
-from brewbuddy.intents import detect
+from brewbuddy.intents import detect, extract_order_id
 from brewbuddy.kb import load_entries
 from brewbuddy.prompts import build_system_prompt
 from brewbuddy.retrieval.retriever import Retriever
@@ -75,7 +75,10 @@ class BrewBuddy:
 
         # 1. Order status -> fixed handover reply, no LLM call.
         if intent.is_order_status:
-            rec.update(route="rule:order-status", answer=replies["order_status"].strip())
+            order_id = extract_order_id(question)
+            text = (replies["order_status_with_id"].format(order_id=order_id) if order_id
+                    else replies["order_status"])
+            rec.update(route="rule:order-status", answer=text.strip())
             return self._finish(rec, start)
 
         # 2. Cache.
@@ -107,6 +110,7 @@ class BrewBuddy:
                 user=question,
                 temperature=temperature(),
                 max_output_tokens=self._cfg["llm"]["max_output_tokens"][route.size],
+                thinking_level=self._cfg["llm"].get("thinking_level", {}).get(route.size),
             )
             rec.update(model=model, served_model=resp.served_model, reason=route.reason,
                        llm_input_tokens=resp.input_tokens,

@@ -74,6 +74,15 @@
 {% endfor %}
 
 <script>
+// The API answers in JSON. If something else comes back (an HTML error page, the server is down),
+// say so with the HTTP status instead of the cryptic "Unexpected token '<'" from res.json().
+async function readJson(res) {
+  const type = res.headers.get("Content-Type") || "";
+  if (!type.includes("application/json")) {
+    throw new Error(`server answered ${res.status} ${res.statusText} (not JSON). Check the runserver terminal.`);
+  }
+  return res.json();
+}
 document.querySelector(".filters").addEventListener("click", (event) => {
   const button = event.target.closest("button[data-filter]");
   if (!button) return;
@@ -97,7 +106,7 @@ document.addEventListener("click", async (event) => {
   try {
     if (button.dataset.action === "polish") {
       const res = await fetch(url, { method: "POST" });
-      const data = await res.json();
+      const data = await readJson(res);
       if (!res.ok) throw new Error(data.detail || res.statusText);
       box.value = data.polished_reply;
       box.dataset.ai = String(data.used_ai);
@@ -110,7 +119,7 @@ document.addEventListener("click", async (event) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ final_text: box.value, used_ai: box.dataset.ai === "true" }),
       });
-      const data = await res.json();
+      const data = await readJson(res);
       if (!res.ok) throw new Error(data.detail || JSON.stringify(data));
       const done = document.createElement("div");
       done.className = "done";

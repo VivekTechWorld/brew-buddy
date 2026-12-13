@@ -92,6 +92,9 @@
     .alert.error { background:var(--red-bg); color:var(--red); }
     .alert.info { background:var(--blue-bg); color:var(--blue); }
     .empty { text-align:center; padding:28px; color:var(--muted); }
+    .audience { font-size:13px; padding:7px 16px; text-align:center; }
+    .audience.internal { background:#2a1d15; color:#f3e6d6; }
+    .audience.customer { background:var(--green-bg); color:var(--green); }
     @media (max-width:640px) { .logo small { display:none; } h1 { font-size:21px; } }
   </style>
   {% block head %}{% endblock %}
@@ -113,6 +116,10 @@
       {% endwith %}
     </div>
   </header>
+  {% block audience %}
+  <div class="audience internal">🔒 <strong>Internal tool, support team only.</strong>
+    Customers never see this page. All customers, orders and tickets are generated demo data, not real people.</div>
+  {% endblock %}
   <main>{% block content %}{% endblock %}</main>
 </body>
 </html>

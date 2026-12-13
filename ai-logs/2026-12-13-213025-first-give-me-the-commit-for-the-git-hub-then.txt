@@ -12,7 +12,7 @@
   │ Grow orders.csv to      │ ✅ 1,000 orders and 150 tickets. The brief's  │
   │ ~1,000 rows             │ 4 orders and 2 tickets are kept exactly. Same │
   │                         │  data every run.                              │
-  ├─────────────────────────┼───────────────────────────────────────────────┤
+  ├─────────────────────────┼────── ─────────────────────────────────────────┤
   │ Search by phone, order  │ ✅ Also accepts +91, spaces and lowercase,    │
   │ ID or AWB, newest first │ and rejects anything else with a helpful      │
   │                         │ message                                       │

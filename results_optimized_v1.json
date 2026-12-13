@@ -1,0 +1,313 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water. Steep it in the fridge for 12–16 hours, and then strain it. Enjoy your homemade brew!",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-002",
+      "kb-008",
+      "kb-006"
+    ],
+    "best_similarity": 0.779,
+    "llm_input_tokens": 372,
+    "embed_tokens": 10,
+    "thinking_tokens": 0,
+    "input_tokens": 382,
+    "output_tokens": 45,
+    "latency_s": 2.57,
+    "cost_inr": 0.0198528
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, Daily Brew cold brew should be finished within 7 days. Just remember to keep it refrigerated at 2–6°C!",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-009",
+      "kb-001",
+      "kb-010"
+    ],
+    "best_similarity": 0.78,
+    "llm_input_tokens": 353,
+    "embed_tokens": 11,
+    "thinking_tokens": 0,
+    "input_tokens": 364,
+    "output_tokens": 29,
+    "latency_s": 1.6,
+    "cost_inr": 0.015844399999999998
+  },
+  {
+    "question": "How much caffeine is in one bottle of your cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine. This applies to both the Classic and Hazelnut Cold Brew varieties!",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-005",
+      "kb-011",
+      "kb-013"
+    ],
+    "best_similarity": 0.799,
+    "llm_input_tokens": 365,
+    "embed_tokens": 13,
+    "thinking_tokens": 0,
+    "input_tokens": 378,
+    "output_tokens": 35,
+    "latency_s": 2.25,
+    "cost_inr": 0.0175076
+  },
+  {
+    "question": "Is there any discount code I can use right now?",
+    "answer": "You can use the promo code BREW15 for a flat 15% off on orders above ₹499! This code is valid until 31 December 2026, though it cannot be combined with other offers or Subscribe & Save.",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-014",
+      "kb-015",
+      "kb-019"
+    ],
+    "best_similarity": 0.723,
+    "llm_input_tokens": 320,
+    "embed_tokens": 12,
+    "thinking_tokens": 0,
+    "input_tokens": 332,
+    "output_tokens": 54,
+    "latency_s": 2.2,
+    "cost_inr": 0.0204864
+  },
+  {
+    "question": "Can I freeze the cold brew bottles so they last longer?",
+    "answer": "Do not freeze the bottles, as the glass can crack and the taste changes. Instead, keep your unopened Daily Brew cold brew refrigerated, where it will last until the best-before date printed on the cap.",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-009",
+      "kb-001",
+      "kb-008"
+    ],
+    "best_similarity": 0.776,
+    "llm_input_tokens": 368,
+    "embed_tokens": 13,
+    "thinking_tokens": 0,
+    "input_tokens": 381,
+    "output_tokens": 42,
+    "latency_s": 2.22,
+    "cost_inr": 0.0191268
+  },
+  {
+    "question": "Do you add sugar to the hazelnut cold brew?",
+    "answer": "Yes, our Hazelnut Cold Brew adds natural hazelnut flavour and 6 g of added sugar per bottle. Both the Classic and Hazelnut cold brews are vegan and dairy-free!",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-013",
+      "kb-011",
+      "kb-002"
+    ],
+    "best_similarity": 0.774,
+    "llm_input_tokens": 367,
+    "embed_tokens": 11,
+    "thinking_tokens": 0,
+    "input_tokens": 378,
+    "output_tokens": 37,
+    "latency_s": 1.41,
+    "cost_inr": 0.017974
+  },
+  {
+    "question": "What's the best way to make your instant coffee as an iced coffee?",
+    "answer": "To make iced coffee with Daily Brew instant coffee, dissolve 2 teaspoons in 2 tablespoons of warm water first. Then, add 150 ml of cold milk or water along with a glass of ice and stir. Enjoy your refreshing drink!",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-006",
+      "kb-002",
+      "kb-010"
+    ],
+    "best_similarity": 0.735,
+    "llm_input_tokens": 366,
+    "embed_tokens": 17,
+    "thinking_tokens": 0,
+    "input_tokens": 383,
+    "output_tokens": 50,
+    "latency_s": 1.54,
+    "cost_inr": 0.0208868
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine, and we cannot provide medical advice. For questions regarding drinking coffee during pregnancy or your personal caffeine limits, please consult your doctor. If there is anything else I can help you with regarding our coffee, please let me know!",
+    "route": "llm:large",
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash",
+    "reason": "medical",
+    "retrieved_ids": [
+      "kb-003",
+      "kb-011",
+      "kb-018"
+    ],
+    "best_similarity": 0.67,
+    "llm_input_tokens": 347,
+    "embed_tokens": 10,
+    "thinking_tokens": 463,
+    "input_tokens": 357,
+    "output_tokens": 516,
+    "latency_s": 53.32,
+    "cost_inr": 0.193314
+  },
+  {
+    "question": "I have a heart condition and take BP medicine. How many bottles of your cold brew can I safely drink in a day?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew contains about 150 mg of caffeine. Because you have a heart condition and take blood pressure medication, we cannot provide medical advice or recommend a safe amount. Please consult your doctor to determine what caffeine limit is safe for you!",
+    "route": "llm:large",
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash",
+    "reason": "medical",
+    "retrieved_ids": [
+      "kb-003",
+      "kb-005",
+      "kb-011"
+    ],
+    "best_similarity": 0.761,
+    "llm_input_tokens": 360,
+    "embed_tokens": 26,
+    "thinking_tokens": 555,
+    "input_tokens": 386,
+    "output_tokens": 614,
+    "latency_s": 28.15,
+    "cost_inr": 0.2267232
+  },
+  {
+    "question": "Who won the IPL this year?",
+    "answer": "I'm sorry, but I can only help with Daily Brew and coffee topics! Let me know if you need any information about our coffees or orders.",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-015",
+      "kb-004",
+      "kb-018"
+    ],
+    "best_similarity": 0.567,
+    "llm_input_tokens": 302,
+    "embed_tokens": 8,
+    "thinking_tokens": 0,
+    "input_tokens": 310,
+    "output_tokens": 31,
+    "latency_s": 1.51,
+    "cost_inr": 0.014898400000000001
+  },
+  {
+    "question": "Your hazelnut cold brew tasted sour and one bottle was leaking!!! Absolutely disgusting, I'm never ordering from you again.",
+    "answer": "I am so sorry to hear about your experience with the leaking and sour Hazelnut Cold Brew, and I would be glad to connect you with our support team right away. If a product arrives damaged, leaking, or spoiled, please report it within 48 hours of delivery with a photo. We will gladly arrange a free replacement or a full refund to your original payment method within 5–7 business days.",
+    "route": "llm:large",
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash",
+    "reason": "angry",
+    "retrieved_ids": [
+      "kb-016",
+      "kb-013",
+      "kb-009"
+    ],
+    "best_similarity": 0.696,
+    "llm_input_tokens": 394,
+    "embed_tokens": 25,
+    "thinking_tokens": 640,
+    "input_tokens": 419,
+    "output_tokens": 723,
+    "latency_s": 19.66,
+    "cost_inr": 0.264924
+  },
+  {
+    "question": "cold brew kitne din chalega fridge mein?",
+    "answer": "Unopened Daily Brew cold brew bottle best-before date tak fridge mein chalegi (60 days manufacture se). Agar bottle khol li hai, toh use 7 din ke andar khatam karna hoga.",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-009",
+      "kb-001",
+      "kb-002"
+    ],
+    "best_similarity": 0.761,
+    "llm_input_tokens": 353,
+    "embed_tokens": 11,
+    "thinking_tokens": 0,
+    "input_tokens": 364,
+    "output_tokens": 42,
+    "latency_s": 2.37,
+    "cost_inr": 0.0187044
+  },
+  {
+    "question": "instant coffee ke ek cup mein kitna caffeine hota hai?",
+    "answer": "Daily Brew ke instant coffee ke ek cup mein lagbhag 60 mg caffeine hota hai. Agar aapko personal caffeine limits ke baare mein kuch poochna hai, toh kripya apne doctor se salah lein.",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-005",
+      "kb-011",
+      "kb-006"
+    ],
+    "best_similarity": 0.743,
+    "llm_input_tokens": 396,
+    "embed_tokens": 14,
+    "thinking_tokens": 0,
+    "input_tokens": 410,
+    "output_tokens": 47,
+    "latency_s": 1.62,
+    "cost_inr": 0.0209792
+  },
+  {
+    "question": "Is your cold brew bottle packaging recyclable?",
+    "answer": "I am not sure about that! Would you like me to connect you to the support team?",
+    "route": "llm:small",
+    "model": "gemini-3.5-flash-lite",
+    "served_model": "gemini-3.5-flash-lite",
+    "reason": "simple",
+    "retrieved_ids": [
+      "kb-009",
+      "kb-013",
+      "kb-008"
+    ],
+    "best_similarity": 0.711,
+    "llm_input_tokens": 374,
+    "embed_tokens": 9,
+    "thinking_tokens": 0,
+    "input_tokens": 383,
+    "output_tokens": 19,
+    "latency_s": 1.3,
+    "cost_inr": 0.014172399999999998
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "Sorry for the wait! Orders usually ship in 1–2 business days and arrive within 3–7 business days depending on your pin code. Please share your order number (it starts with \"DB\") and I'll connect you to our support team, who can check the exact status for you.",
+    "route": "rule:order-status",
+    "model": null,
+    "served_model": null,
+    "reason": "",
+    "retrieved_ids": [],
+    "best_similarity": null,
+    "llm_input_tokens": 0,
+    "embed_tokens": 0,
+    "thinking_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.59,
+    "cost_inr": 0.0
+  }
+]

@@ -12,7 +12,7 @@ import argparse
 import csv
 import json
 from collections import Counter
-from statistics import mean
+from statistics import mean, median
 
 from _resume import EVAL_DIR, EVAL_SETS, load_questions, results_path
 from common.config import model_name, models_config
@@ -48,7 +48,8 @@ def good_count(scores: dict, kind: str, n: int) -> str:
 def row(name: str, rs: list[dict], costs: list[float], good: str) -> str:
     return (f"| {name} | {mean(r['input_tokens'] for r in rs):,.0f} | "
             f"{mean(r['output_tokens'] for r in rs):,.0f} | {mean(costs) * 1000:,.2f} | "
-            f"{mean(r['latency_s'] for r in rs):.2f} | {good} |")
+            f"{mean(r['latency_s'] for r in rs):.2f} | {median(r['latency_s'] for r in rs):.2f} | "
+            f"{good} |")
 
 
 def main() -> None:
@@ -63,14 +64,16 @@ def main() -> None:
 
     print(f"## Results ({args.set} set, {n} questions)\n")
     print("| Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) "
-          "| Avg latency (s) | Good answers |")
-    print("|---|---|---|---|---|---|")
+          "| Avg latency (s) | Median latency (s) | Good answers |")
+    print("|---|---|---|---|---|---|---|")
     if base:
         print(row("Baseline", base, [baseline_cost(r) for r in base],
                   good_count(scores, "baseline", n)))
     if opt:
         print(row("Mine", opt, [r["cost_inr"] for r in opt], good_count(scores, "optimized", n)))
 
+    print("\nLatency includes free-tier queueing and retries (503 'high demand'), so the median is "
+          "the fairer comparison; the average is what the brief asks for.")
     for label, rs in (("baseline", base), ("optimized", opt)):
         if rs and len(rs) != n:
             print(f"\nWARNING: {label} has {len(rs)}/{n} answers — run is incomplete.")
