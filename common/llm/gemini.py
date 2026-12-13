@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import ssl
 import time
 from typing import Callable, TypeVar
 
@@ -17,6 +18,22 @@ log = logging.getLogger(__name__)
 T = TypeVar("T")
 
 RETRYABLE_CODES = {429, 500, 503}  # rate limit / temporary server errors
+
+
+def _network_errors() -> tuple[type[BaseException], ...]:
+    """Connection drops, TLS EOFs and timeouts: the request never got an answer, so trying again
+    usually works. google-genai uses httpx or httpx2 depending on the version, so accept both."""
+    found: list[type[BaseException]] = [ConnectionError, TimeoutError, ssl.SSLError]
+    for module_name in ("httpx", "httpx2"):
+        try:
+            module = __import__(module_name)
+        except ImportError:
+            continue
+        found += [module.NetworkError, module.TimeoutException, module.RemoteProtocolError]
+    return tuple(found)
+
+
+NETWORK_ERRORS = _network_errors()
 
 
 class QuotaExhaustedError(RuntimeError):
@@ -102,8 +119,13 @@ class GeminiClient:
                     ) from e
                 if e.code not in RETRYABLE_CODES or attempt == self._max_retries:
                     raise
-                wait = 2 ** (attempt + 1)
-                log.warning("Gemini error %s (attempt %s/%s), retrying in %ss",
-                            e.code, attempt + 1, self._max_retries + 1, wait)
-                time.sleep(wait)
+                reason = f"Gemini error {e.code}"
+            except NETWORK_ERRORS as e:
+                if attempt == self._max_retries:
+                    raise
+                reason = f"network error ({type(e).__name__})"
+            wait = 2 ** (attempt + 1)
+            log.warning("%s (attempt %s/%s), retrying in %ss",
+                        reason, attempt + 1, self._max_retries + 1, wait)
+            time.sleep(wait)
         raise AssertionError("unreachable")

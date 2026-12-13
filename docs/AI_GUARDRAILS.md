@@ -13,7 +13,7 @@ Rules that keep Brew Buddy (and the "Polish with AI" button) safe and on-topic.
 | Angry customer | Routed to large model; prompt asks for empathy + offer support handover | `router.py`, prompt |
 | Prompt injection ("ignore previous instructions…") | User text is passed as the user message, never inside the system prompt. KB is trusted, user input is not | `pipeline.py` |
 | Runaway length / cost | `max_output_tokens` cap per model | `config/routing.yaml` |
-| API failure / timeout | Fallback reply: "I'm having trouble right now, connecting you to our support team" — never crash, never empty | `pipeline.py` |
+| API failure / timeout | First, retry with backoff (2, 4, 8, 16 s) on rate limits, 500/503 and network drops such as connection resets and TLS EOFs. A used-up *daily* quota is not retried. If it still fails: fallback reply "I'm having trouble right now, connecting you to our support team" — never crash, never empty. Eval runs stop instead of saving a fallback | `common/llm/gemini.py`, `pipeline.py` |
 | Language | Reply in the customer's language/style (English or Hinglish) | prompt |
 
 ## Polish with AI (Part C)

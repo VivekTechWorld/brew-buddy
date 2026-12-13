@@ -1,10 +1,92 @@
 [
   {
     "question": "How do I make cold brew at home?",
-    "answer": "To make cold brew at home:\n\n1. Mix 1 part coarse-ground coffee with 8 parts cold water.\n2. Steep the mixture in the fridge for 12–16 hours.\n3. Strain and enjoy!",
+    "answer": "To make cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep it in the fridge for 12–16 hours, and then strain!",
     "input_tokens": 1542,
-    "output_tokens": 265,
-    "latency_s": 66.71,
-    "model": "gemini-3.7-flash"
+    "output_tokens": 268,
+    "latency_s": 11.5,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, Daily Brew cold brew should be kept refrigerated at 2–6°C and finished within 7 days!",
+    "input_tokens": 1543,
+    "output_tokens": 219,
+    "latency_s": 9.38,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "How much caffeine is in one bottle of your cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew (both Classic and Hazelnut) contains about 150 mg of caffeine!",
+    "input_tokens": 1545,
+    "output_tokens": 220,
+    "latency_s": 16.04,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "Is there any discount code I can use right now?",
+    "answer": "Yes! You can use the code **BREW15** to get a flat 15% off on orders above ₹499. \n\nHere are the details:\n- Valid for one use per customer.\n- Valid until 31 December 2026.\n- It cannot be combined with other offers or Subscribe & Save.",
+    "input_tokens": 1544,
+    "output_tokens": 337,
+    "latency_s": 12.71,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "Can I freeze the cold brew bottles so they last longer?",
+    "answer": "No, you should not freeze Daily Brew cold brew bottles! Freezing can cause the glass to crack and will change the taste of the coffee. \n\nInstead, keep them refrigerated at 2–6°C. When kept refrigerated, unopened bottles will last until the best-before date printed on the cap (60 days from manufacture). Once opened, make sure to finish the bottle within 7 days!",
+    "input_tokens": 1545,
+    "output_tokens": 377,
+    "latency_s": 46.96,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "Do you add sugar to the hazelnut cold brew?",
+    "answer": "Yes, our Hazelnut Cold Brew has 6 g of added sugar per bottle (along with natural hazelnut flavour).",
+    "input_tokens": 1544,
+    "output_tokens": 206,
+    "latency_s": 24.81,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "What's the best way to make your instant coffee as an iced coffee?",
+    "answer": "To make a delicious iced coffee with Daily Brew instant coffee, follow these simple steps:\n\n1. Dissolve **2 teaspoons** of instant coffee in **2 tablespoons of warm water** first.\n2. Add **150 ml of cold milk or water**.\n3. Pour it over a **glass of ice** and enjoy!",
+    "input_tokens": 1549,
+    "output_tokens": 337,
+    "latency_s": 324.32,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine, and I cannot give medical advice. For questions about pregnancy and coffee consumption, please consult your doctor!",
+    "input_tokens": 1542,
+    "output_tokens": 263,
+    "latency_s": 62.19,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "I have a heart condition and take BP medicine. How many bottles of your cold brew can I safely drink in a day?",
+    "answer": "Daily Brew products are food, not medicine. Because you have a heart condition and take blood pressure medication, we cannot give medical advice or advise on personal caffeine limits. Please consult your doctor to determine how much caffeine is safe for you. \n\nFor your reference to share with your doctor, one 200 ml bottle of our cold brew contains about 150 mg of caffeine.",
+    "input_tokens": 1558,
+    "output_tokens": 444,
+    "latency_s": 39.67,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
+  },
+  {
+    "question": "Who won the IPL this year?",
+    "answer": "I'm not sure about that, as I only have information related to Daily Brew coffee! Would you like me to connect you with our support team?",
+    "input_tokens": 1540,
+    "output_tokens": 241,
+    "latency_s": 55.96,
+    "model": "gemini-3.8-flash",
+    "served_model": "gemini-3.8-flash"
   }
 ]

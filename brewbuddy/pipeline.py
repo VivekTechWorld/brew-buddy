@@ -117,8 +117,11 @@ class BrewBuddy:
                     self._cache.put(question, resp.text)
             else:  # tokens were still paid for, so they stay in the record
                 rec.update(route="fallback:empty", answer=replies["fallback"].strip())
-        except Exception:
-            log.exception("Brew Buddy failed for a question; using fallback reply")
+        except Exception as e:
+            # One readable line; the full traceback only with LOG_LEVEL=DEBUG.
+            log.warning("Brew Buddy fell back to the safe reply after %s: %s",
+                        type(e).__name__, e)
+            log.debug("Brew Buddy failure details", exc_info=True)
             rec.update(route="fallback:error", answer=replies["fallback"].strip())
 
         rec["latency_s"] = round(time.perf_counter() - start, 2)
