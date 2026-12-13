@@ -64,8 +64,10 @@
   <p class="label">Suggested reply <span class="chip">template: {{ v.template_key }}</span></p>
   <textarea data-ai="false" aria-label="Reply to {{ v.ticket.ticket_id }}">{{ v.suggested_reply }}</textarea>
   <div class="actions">
-    <button class="btn-ai" data-action="polish" data-ticket="{{ v.ticket.ticket_id }}">✨ Polish with AI</button>
-    <button class="btn-send" data-action="send" data-ticket="{{ v.ticket.ticket_id }}">✓ Send reply</button>
+    <button class="btn-ai" data-action="polish" data-ticket="{{ v.ticket.ticket_id }}"
+            data-url="{% url 'api-polish' v.ticket.ticket_id %}">✨ Polish with AI</button>
+    <button class="btn-send" data-action="send" data-ticket="{{ v.ticket.ticket_id }}"
+            data-url="{% url 'api-reply' v.ticket.ticket_id %}">✓ Send reply</button>
     <span class="note"></span>
   </div>
 </div>
@@ -99,7 +101,8 @@ document.addEventListener("click", async (event) => {
   const card = document.getElementById("ticket-" + button.dataset.ticket);
   const box = card.querySelector("textarea");
   const note = card.querySelector(".note");
-  const url = `/api/v1/tickets/${encodeURIComponent(button.dataset.ticket)}/${button.dataset.action}`;
+  // The exact endpoint comes from Django's URL table (data-url), never built from the button name.
+  const url = button.dataset.url;
   button.disabled = true;
   note.className = "note";
   note.textContent = button.dataset.action === "polish" ? "Polishing…" : "Sending…";

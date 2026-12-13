@@ -80,3 +80,14 @@ def test_unexpected_api_error_is_json_not_html(client, data, monkeypatch):
 def test_tickets_page_reads_json_safely(client, data):
     html = client.get("/tickets/").content.decode()
     assert "async function readJson" in html and "await res.json()" not in html.split("function readJson")[1]
+
+
+def test_ticket_page_buttons_point_at_working_endpoints(client, data):
+    """Regression: the Send button used to call /tickets/<id>/send, which doesn't exist (404)."""
+    import re
+    html = client.get("/tickets/").content.decode()
+    urls = re.findall(r'data-url="([^"]+)"', html)
+    assert "/api/v1/tickets/T501/reply" in urls and "/api/v1/tickets/T501/polish" in urls
+    send_url = next(u for u in urls if u.endswith("/reply"))
+    res = client.post(send_url, {"final_text": "Hi, it's packed!", "used_ai": False}, format="json")
+    assert res.status_code == 201
